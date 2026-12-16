@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Noor — Al-Qur'an, Jadwal Sholat &amp; Ibadah Harian Muslim</title>
+  <meta name="description" content="Noor adalah aplikasi pendamping ibadah harian Muslim dengan Al-Qur'an LPMQ Kemenag RI 114 surah offline, 9 kitab hadits mu'tabar, arah kiblat presisi, Ramadhan Hub, dan Widget Layar Utama.">
+  <meta property="og:title" content="Noor — Cahaya Ketenangan dalam Setiap Langkah Ibadah">
+  <meta property="og:description" content="Al-Qur'an LPMQ Kemenag offline, 38.102 Hadits 9 Kitab, Jadwal Sholat &amp; Kiblat presisi, Ramadhan Hub, tanpa iklan dan tanpa pelacak.">
+  <meta property="og:image" content="assets/noor-icon.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand" aria-label="Beranda Noor">
+        <img src="assets/noor-logo.png" alt="Logo Noor" class="brand-mark">
+        <span class="brand-wordmark">NOOR</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#quran">Al-Qur'an &amp; Hadits</a>
+        <a href="#presisi">Sholat &amp; Kiblat</a>
+        <a href="#ekosistem">Ramadhan &amp; Ibadah</a>
+        <a href="#amanah">Sumber &amp; Amanah</a>
+        <a href="privacy.html">Kebijakan Privasi</a>
+      </nav>
+
+      <span class="nav-status">Android • Google Play</span>
+      <button class="nav-toggle" id="navToggle" aria-label="Menu">&#9776;</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Pendamping Ibadah Harian • Konten Inti Bisa Offline</div>
+        <h1 class="hero-title">
+          Cahaya <em>Ketenangan</em> dalam Setiap Langkah Ibadah.
+        </h1>
+        <p class="hero-lead">
+          Dirancang tenang tanpa iklan dan tanpa gangguan. Noor menyatukan Al-Qur'an standar LPMQ Kementerian Agama RI, 9 kitab hadits mu'tabar, jadwal sholat &amp; alarm adzan presisi, serta panduan Ramadhan dalam satu genggaman — tetap dapat diakses meski perangkat offline.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#quran" class="btn-primary">Eksplorasi Fitur</a>
+          <a href="privacy.html" class="btn-ghost">Kebijakan Privasi</a>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-item">
+            <span class="meta-label">Mushaf Standar</span>
+            <span class="meta-value">LPMQ Kemenag RI</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Pustaka Hadits</span>
+            <span class="meta-value">38.102 Hadits Offline</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Privasi Pengguna</span>
+            <span class="meta-value">Tanpa Akun &amp; Tanpa Iklan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stage" aria-hidden="true">
+        <div class="device-portrait hero-device-main">
+          <img src="assets/ss_home.jpg" alt="Tampilan Beranda Aplikasi Noor">
+        </div>
+        <div class="device-portrait hero-device-back">
+          <img src="assets/ss_quran_mushaf.jpg" alt="Tampilan Mode Mushaf Al-Qur'an Noor">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Architectural Ledger -->
+  <section class="ledger">
+    <div class="container ledger-grid">
+      <div class="ledger-cell reveal">
+        <div class="ledger-num">6.236</div>
+        <div class="ledger-desc">Ayat Al-Qur'an lengkap 114 surah &amp; 30 Juz bersumber LPMQ Kemenag RI, siap dibaca offline.</div>
+      </div>
+      <div class="ledger-cell reveal">
+        <div class="ledger-num">38.102</div>
+        <div class="ledger-desc">Hadits dari Kutubut Tis'ah (Bukhari, Muslim, Abu Dawud, Tirmidzi hingga Ahmad) dengan pencarian instan lokal.</div>
+      </div>
+      <div class="ledger-cell reveal">
+        <div class="ledger-num">6 Fase</div>
+        <div class="ledger-desc">Atmosfer langit Beranda &amp; Widget Layar Utama yang beradaptasi otomatis dari fajar hingga malam.</div>
+      </div>
+      <div class="ledger-cell reveal">
+        <div class="ledger-num">0 Iklan</div>
+        <div class="ledger-desc">Bebas pelacak iklan dan tanpa paksaan login. Seluruh catatan ibadah tersimpan aman di perangkat Anda.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 01: Al-Qur'an LPMQ, Mode Mushaf & Landscape -->
+  <section id="quran" class="section section-border">
+    <div class="container">
+      <div class="editorial-split">
+        <div class="reveal">
+          <span class="section-num">01 — Kalamullah &amp; Sunnah</span>
+          <h2 class="section-title">Khusyuk Membaca dengan Mode Mushaf &amp; Layar Lanskap</h2>
+          <p class="section-copy">
+            Nikmati pengalaman membaca seperti mushaf cetak tanpa kehilangan kepraktisan digital. Geser kanan-kiri antar surah secara natural (RTL), aktifkan pewarnaan Tajwid, putar layar ke mode Landscape khusus Al-Qur'an, dan tandai ayat terakhir baca yang langsung terhubung ke Target Khatam harian Anda.
+          </p>
+          <ul class="spec-list">
+            <li>
+              <span class="spec-key">Mode Per-Ayat &amp; Mode Mushaf</span>
+              <span class="spec-val">Ornamen Juz &amp; Ayat eksklusif</span>
+            </li>
+            <li>
+              <span class="spec-key">Layar Landscape Khusus Qur'an</span>
+              <span class="spec-val">Teks ekstra lebar hingga 40 pt</span>
+            </li>
+            <li>
+              <span class="spec-key">Murottal Latar Belakang</span>
+              <span class="spec-val">Kontrol notifikasi media &amp; auto-lanjut</span>
+            </li>
+            <li>
+              <span class="spec-key">9 Kitab Hadits Mu'tabar</span>
+              <span class="spec-val">Tersimpan terkompresi 100% offline</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="stage-ivory reveal">
+          <div class="device-landscape">
+            <img src="assets/ss_quran_landscape.jpg" alt="Mode Mushaf Landscape Al-Qur'an Noor">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 02: Presisi Waktu Sholat, Kiblat & Widget 6 Fase -->
+  <section id="presisi" class="section section-border">
+    <div class="container">
+      <div class="editorial-split reverse">
+        <div class="stage-ivory reveal">
+          <div class="device-portrait">
+            <img src="assets/ss_qibla.jpg" alt="Kompas dan Peta Arah Kiblat Presisi Noor">
+          </div>
+        </div>
+
+        <div class="reveal">
+          <span class="section-num">02 — Presisi Waktu &amp; Arah</span>
+          <h2 class="section-title">Jadwal Sholat, Alarm Adzan &amp; Kiblat Andal di Segala Kondisi</h2>
+          <p class="section-copy">
+            Perhitungan jadwal sholat mengacu pada parameter Kementerian Agama RI dengan cadangan kalkulasi hisab astronomis lokal saat perangkat tidak terhubung internet. Dilengkapi sistem alarm latar belakang presisi serta Widget Layar Utama Android yang menampilkan jadwal Imsak hingga Isya dan nama kota secara langsung.
+          </p>
+          <ul class="spec-list">
+            <li>
+              <span class="spec-key">Alarm Adzan Native Latar Belakang</span>
+              <span class="spec-val">Tetap berbunyi sesuai jadwal perangkat</span>
+            </li>
+            <li>
+              <span class="spec-key">Kompas Kiblat + Mode Radar Offline</span>
+              <span class="spec-val">Sudut Ka'bah &amp; jarak vektor presisi</span>
+            </li>
+            <li>
+              <span class="spec-key">Widget Layar Utama Android</span>
+              <span class="spec-val">Timeline 4×2 &amp; Busur Surya 2×2</span>
+            </li>
+            <li>
+              <span class="spec-key">Kalender Hijriyah Koreksi Hilal</span>
+              <span class="spec-val">Sinkronisasi penetapan Kemenag RI</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Feature 03: Ekosistem Ibadah & Ramadhan Hub -->
+  <section id="ekosistem" class="section">
+    <div class="container">
+      <div class="editorial-split">
+        <div class="reveal">
+          <span class="section-num">03 — Ekosistem Ibadah &amp; Ramadhan</span>
+          <h2 class="section-title">Satu Aplikasi untuk Amalan Harian hingga Bulan Ramadhan</h2>
+          <p class="section-copy">
+            Dari dzikir pagi-petang hingga persiapan menuju bulan suci, seluruh bacaan harian dan perangkat ibadah disusun rapi dan mudah dijangkau dalam satu genggaman.
+          </p>
+
+          <div class="tabs-row" role="tablist" aria-label="Pilih fitur ekosistem Noor">
+            <button class="eco-tab active" data-target="panel-matsurat" role="tab" aria-selected="true">Dzikir Al-Ma'tsurat</button>
+            <button class="eco-tab" data-target="panel-tasbih" role="tab" aria-selected="false">Tasbih Digital 3D</button>
+            <button class="eco-tab" data-target="panel-ramadhan" role="tab" aria-selected="false">Ramadhan &amp; Hijriyah</button>
+            <button class="eco-tab" data-target="panel-maulid" role="tab" aria-selected="false">Maulid &amp; Yasin</button>
+          </div>
+
+          <div id="panel-matsurat" class="eco-panel active">
+            <ul class="spec-list">
+              <li><span class="spec-key">Dzikir Pagi, Petang &amp; Ba'da Sholat</span><span class="spec-val">Sughra (28) &amp; Kubra (42)</span></li>
+              <li><span class="spec-key">Teks Arab, Latin &amp; Terjemah</span><span class="spec-val">Dilengkapi penghitung bacaan</span></li>
+              <li><span class="spec-key">Akses Penuh Offline</span><span class="spec-val">Siap dibaca di mana saja</span></li>
+            </ul>
+          </div>
+
+          <div id="panel-tasbih" class="eco-panel">
+            <ul class="spec-list">
+              <li><span class="spec-key">Butiran Tasbih 3D Interaktif</span><span class="spec-val">Umpan balik getar haptik lembut</span></li>
+              <li><span class="spec-key">Misi Dzikir Harian</span><span class="spec-val">Target 33, 99, atau angka kustom</span></li>
+              <li><span class="spec-key">Daftar Bacaan Dzikir Kustom</span><span class="spec-val">Catat progres harian otomatis</span></li>
+            </ul>
+          </div>
+
+          <div id="panel-ramadhan" class="eco-panel">
+            <ul class="spec-list">
+              <li><span class="spec-key">Target Khatam Al-Qur'an Fleksibel</span><span class="spec-val">Pilih 1 Juz/hari atau jumlah ayat</span></li>
+              <li><span class="spec-key">Alarm Sahur &amp; Peringatan Imsak</span><span class="spec-val">Notifikasi senyap &amp; alarm terukur</span></li>
+              <li><span class="spec-key">Pelacak Puasa, Qadha &amp; Fidyah</span><span class="spec-val">Berikut zona 10 malam terakhir</span></li>
+            </ul>
+          </div>
+
+          <div id="panel-maulid" class="eco-panel">
+            <ul class="spec-list">
+              <li><span class="spec-key">5 Kitab Maulid Klasik</span><span class="spec-val">Al-Barzanji, Diba'i, Simtudduror, dll</span></li>
+              <li><span class="spec-key">Yasin, Tahlil &amp; Istighotsah</span><span class="spec-val">Dengan fitur nama almarhum/ah</span></li>
+              <li><span class="spec-key">Kalkulator Zakat &amp; Waris Faraidh</span><span class="spec-val">Simulasi cepat sesuai syariah</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="stage-ivory reveal">
+          <div class="device-portrait">
+            <img id="ecoPreviewImg" src="assets/ss_matsurat.jpg" alt="Pratinjau Fitur Ekosistem Noor">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Provenance & Trust -->
+  <section id="amanah" class="band-dark">
+    <div class="container">
+      <div class="band-header reveal">
+        <div class="eyebrow">Transparansi &amp; Tanggung Jawab Ilmu</div>
+        <h2 class="section-title">Dibangun dengan Kehati-hatian, Bukan Sekadar Fitur</h2>
+        <p class="section-copy">
+          Menyajikan teks agama adalah amanah yang berat. Noor berkomitmen menjaga kejujuran rujukan data, menjelaskan batas kemampuan teknologi dengan transparan, dan membuka pintu seluas-luasnya bagi koreksi dari para ulama maupun pengguna.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card reveal">
+          <div class="pillar-tag">01 • Rujukan Terverifikasi</div>
+          <h3 class="pillar-title">Mushaf &amp; Kitab Mu'tabar</h3>
+          <p class="pillar-text">
+            Teks Al-Qur'an dan terjemahan bahasa Indonesia bersumber dari API resmi LPMQ Kementerian Agama RI, dilengkapi lapisan Uthmani Tajwid dari Quran.com API v4, serta 9 kitab hadits standar Kutubut Tis'ah.
+          </p>
+          <a href="terms.html#sumber" class="pillar-link">Lihat daftar sumber lengkap →</a>
+        </div>
+
+        <div class="pillar-card reveal">
+          <div class="pillar-tag">02 • Batasan Yang Jujur</div>
+          <h3 class="pillar-title">AI Edukatif &amp; Kalkulator</h3>
+          <p class="pillar-text">
+            Asisten NISA AI dibatasi ketat hanya untuk konteks keislaman sebagai pendamping edukatif, bukan mufti. Demikian pula Kalkulator Waris, Zakat, dan Fidyah merupakan alat bantu estimasi awal sebelum berkonsultasi ke ustadz.
+          </p>
+          <a href="terms.html#disclaimer" class="pillar-link">Baca disclaimer lengkap →</a>
+        </div>
+
+        <div class="pillar-card reveal">
+          <div class="pillar-tag">03 • Koreksi Berkelanjutan</div>
+          <h3 class="pillar-title">Terbuka untuk Tashih &amp; Masukan</h3>
+          <p class="pillar-text">
+            Apabila Anda menemukan satu huruf Arab, harakat, terjemahan, atau perhitungan jadwal yang kurang tepat, silakan langsung kabari kami agar segera ditinjau dan diperbaiki pada pembaruan berikutnya.
+          </p>
+          <a href="mailto:bramastyo.kusumo@gmail.com?subject=Koreksi%20Konten%20Aplikasi%20Noor" class="pillar-link">Kirim koreksi ke pengembang →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="index.html" class="brand">
+            <img src="assets/noor-logo.png" alt="Logo Noor" class="brand-mark">
+            <span class="brand-wordmark">NOOR</span>
+          </a>
+          <div class="footer-arabic">نُورُ الإِيمَانِ</div>
+        </div>
+
+        <div class="footer-links">
+          <a href="#quran">Fitur Utama</a>
+          <a href="privacy.html">Kebijakan Privasi</a>
+          <a href="terms.html">Sumber Data &amp; Disclaimer</a>
+          <a href="mailto:bramastyo.kusumo@gmail.com">Kontak</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Noor Muslim App (<span style="color:#DEC06B">com.noor.muslim.app</span>).</span>
+        <span>Satu Aplikasi, Menemani Setiap Langkah Ibadah.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    if (navToggle && navLinks) {
+      navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('open');
+      });
+    }
+
+    // Ecosystem tab switcher with real app screenshots
+    const tabAssets = {
+      'panel-matsurat': {
+        src: 'assets/ss_matsurat.jpg',
+        alt: 'Tampilan Dzikir Al-Ma\'tsurat Noor'
+      },
+      'panel-tasbih': {
+        src: 'assets/ss_tasbih.jpg',
+        alt: 'Tampilan Tasbih Digital 3D Noor'
+      },
+      'panel-ramadhan': {
+        src: 'assets/ss_hijri.jpg',
+        alt: 'Tampilan Kalender Hijriyah & Puasa Sunnah Noor'
+      },
+      'panel-maulid': {
+        src: 'assets/ss_maulid.jpg',
+        alt: 'Tampilan Kitab Maulid Klasik Noor'
+      }
+    };
+
+    const previewImg = document.getElementById('ecoPreviewImg');
+    document.querySelectorAll('.eco-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.getAttribute('data-target');
+        document.querySelectorAll('.eco-tab').forEach((b) => {
+          b.classList.remove('active');
+          b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('.eco-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        const panel = document.getElementById(target);
+        if (panel) panel.classList.add('active');
+        if (previewImg && tabAssets[target]) {
+          previewImg.style.opacity = '0.35';
+          setTimeout(() => {
+            previewImg.src = tabAssets[target].src;
+            previewImg.alt = tabAssets[target].alt;
+            previewImg.style.opacity = '1';
+          }, 120);
+        }
+      });
+    });
+
+    // Calm scroll reveal
+    if ('IntersectionObserver' in window) {
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+    } else {
+      document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+    }
+  </script>
+</body>
+</html>
