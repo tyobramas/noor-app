@@ -1,25 +1,31 @@
-# Noor Official Landing Page & Privacy Policy (`noor-web`)
+# Noor Official Web (`noor-web`) — Next.js 15 + Framer Motion
 
-Website statis resmi untuk aplikasi **Noor — Al-Qur'an & Ibadah** (`com.noor.muslim.app`):
-- `index.html` — Landing page utama Noor
-- `privacy.html` — Kebijakan Privasi resmi (Bahasa Indonesia + English) untuk Google Play Console & in-app link
-- `terms.html` — Sumber rujukan (LPMQ Kemenag RI, Kutubut Tis'ah), disclaimer NISA AI & kalkulator syariah
+Website resmi **Noor — Al-Qur'an & Ibadah** (`com.noor.muslim.app`) dibangun dengan **Next.js 15 (App Router)**, **TypeScript**, **Tailwind CSS v4**, dan **Framer Motion** (`useScroll`, `useTransform`, shrink navigation, sticky scrollytelling, serta horizontal & landscape parallax).
 
-Folder ini **tidak memengaruhi ukuran APK/AAB Flutter** (`0 byte` tambahan) karena tidak terdaftar pada `pubspec.yaml`, dan di-push ke root repositori `https://github.com/tyobramas/noor-app`.
+## Halaman
+- `/` — Landing page editorial mewah Noor
+- `/privacy/` — Kebijakan Privasi dwibahasa (Bahasa Indonesia & English) untuk Google Play Console
+- `/terms/` — Sumber rujukan (LPMQ Kemenag RI, Kutubut Tis'ah) & disclaimer NISA AI / kalkulator syariah
 
-## Cara Deploy Gratis dengan HTTPS (Siap Pakai untuk Play Console)
+## Pengembangan Lokal
+```bash
+npm install
+npm run dev
+```
 
-### Opsi 1: GitHub Pages (Langsung dari Repo Ini)
-1. Buka repositori `https://github.com/tyobramas/noor-app` di GitHub.
-2. Masuk ke **Settings → Pages → Build and deployment**:
-   - **Source**: Deploy from a branch
-   - **Branch**: `main` / `/ (root)` → klik **Save**.
-3. Tunggu 1–2 menit, website aktif dengan SSL HTTPS resmi:
-   - Landing page: `https://tyobramas.github.io/noor-app/`
-   - Privacy Policy URL (Google Play Console): **`https://tyobramas.github.io/noor-app/privacy.html`**
-   - Sumber & Disclaimer: `https://tyobramas.github.io/noor-app/terms.html`
+## Deploy
 
-### Opsi 2: Vercel / Cloudflare Pages
-1. Buka [vercel.com](https://vercel.com) atau [dash.cloudflare.com](https://dash.cloudflare.com) → import repositori `tyobramas/noor-app`.
-2. Biarkan Root Directory default (`/`) dan Build Command kosong (**None**).
-3. Deploy selesai dalam hitungan detik dengan SSL HTTPS resmi.
+### Opsi 1: Vercel (Direkomendasikan untuk Next.js)
+1. Buka [vercel.com](https://vercel.com) → import repositori `tyobramas/noor-app`.
+2. Klik **Deploy** (Next.js App Router & static assets langsung terdeteksi otomatis).
+3. Privacy Policy URL siap pakai untuk Google Play Console:
+   `https://<nama-project>.vercel.app/privacy/`
+
+### Opsi 2: GitHub Pages (Otomatis via GitHub Actions)
+Repositori ini menyertakan `.github/workflows/deploy.yml` yang mengekspor build statis dengan `NEXT_PUBLIC_BASE_PATH=/noor-app`:
+1. Buka **Settings → Pages** di `https://github.com/tyobramas/noor-app`.
+2. Ubah **Source** menjadi **GitHub Actions**.
+3. Setelah workflow selesai, website aktif di:
+   - Beranda: `https://tyobramas.github.io/noor-app/`
+   - Privacy Policy URL (Google Play Console): **`https://tyobramas.github.io/noor-app/privacy/`**
+   - Sumber & Disclaimer: `https://tyobramas.github.io/noor-app/terms/`
