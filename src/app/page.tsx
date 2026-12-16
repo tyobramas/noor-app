@@ -6,10 +6,16 @@ import { Navbar } from "@/components/Navbar";
 import { ParallaxGallery } from "@/components/ParallaxGallery";
 import { StickyShowcase } from "@/components/StickyShowcase";
 import { TrustSection } from "@/components/TrustSection";
+import { assetPath } from "@/lib/asset";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-[#F7F4EC] text-[#151B18] overflow-x-clip">
+    <div
+      className="min-h-screen bg-[#F7F4EC] text-[#151B18] overflow-x-clip bg-cover bg-fixed bg-center"
+      style={{
+        backgroundImage: `url(${assetPath("/assets/parchment-luxury-bg.png")})`,
+      }}
+    >
       <Navbar darkHero />
       <main>
         <HeroSection />

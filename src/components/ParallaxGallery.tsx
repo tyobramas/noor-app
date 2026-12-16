@@ -64,15 +64,16 @@ export function ParallaxGallery() {
 
   return (
     <section
+      id="galeri"
       ref={galleryRef}
-      className="relative overflow-x-clip bg-[#F7F4EC] py-20 sm:py-28"
+      className="relative overflow-x-clip py-14 sm:py-18"
     >
-      <div className="mx-auto max-w-6xl px-5 sm:px-8 mb-12 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8 mb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E6F2B]">
             Tangkapan Layar Asli Aplikasi
           </span>
-          <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
+          <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
             Antarmuka Nyata, <span className="italic">Tanpa Rekayasa</span>
           </h2>
         </div>
@@ -91,7 +92,7 @@ export function ParallaxGallery() {
           {ROW_TOP.map((card) => (
             <div
               key={card.title}
-              className="group w-[220px] sm:w-[250px] shrink-0 rounded-3xl border border-[#C59B40]/25 bg-[#EFEAE0] p-3.5 shadow-[0_14px_35px_-18px_rgba(8,28,21,0.2)] transition-transform duration-300 hover:-translate-y-1.5"
+              className="group w-[220px] sm:w-[252px] shrink-0 rounded-3xl border border-[#C59B40]/35 bg-[#FBF9F4]/95 p-3.5 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.9),0_24px_50px_-16px_rgba(8,28,21,0.32)] transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_32px_65px_-16px_rgba(8,28,21,0.42)]"
             >
               <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#081C15] aspect-[9/19]">
                 <img
@@ -118,7 +119,7 @@ export function ParallaxGallery() {
           {ROW_BOTTOM.map((card) => (
             <div
               key={card.title}
-              className="group w-[220px] sm:w-[250px] shrink-0 rounded-3xl border border-[#C59B40]/25 bg-[#EFEAE0] p-3.5 shadow-[0_14px_35px_-18px_rgba(8,28,21,0.2)] transition-transform duration-300 hover:-translate-y-1.5"
+              className="group w-[220px] sm:w-[252px] shrink-0 rounded-3xl border border-[#C59B40]/35 bg-[#FBF9F4]/95 p-3.5 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.9),0_24px_50px_-16px_rgba(8,28,21,0.32)] transition-all duration-300 hover:-translate-y-2.5 hover:shadow-[0_32px_65px_-16px_rgba(8,28,21,0.42)]"
             >
               <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#081C15] aspect-[9/19]">
                 <img

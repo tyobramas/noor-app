@@ -80,21 +80,21 @@ export function StickyShowcase() {
   return (
     <section
       id="fitur"
-      className="relative mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24"
+      className="relative mx-auto max-w-7xl px-5 sm:px-8 py-12 sm:py-16"
     >
-      <div className="max-w-2xl mb-14 sm:mb-20">
+      <div className="max-w-2xl mb-10 sm:mb-12">
         <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E6F2B]">
           Arsitektur Ibadah Terpadu
         </span>
-        <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
+        <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
           Setiap Fitur Dirancang untuk{" "}
           <span className="italic">Khusyuk Tanpa Gangguan</span>
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Scrolling Editorial Chapters */}
-        <div className="lg:col-span-7 flex flex-col gap-12 lg:gap-28 lg:pb-24">
+        <div className="lg:col-span-7 flex flex-col gap-8 lg:gap-12 lg:pb-10">
           {CHAPTERS.map((chapter, index) => {
             const isActive = index === activeIndex;
 
@@ -102,12 +102,12 @@ export function StickyShowcase() {
               <motion.article
                 key={chapter.number}
                 onViewportEnter={() => setActiveIndex(index)}
-                viewport={{ margin: "-45% 0px -45% 0px" }}
+                viewport={{ margin: "-40% 0px -40% 0px" }}
                 onClick={() => setActiveIndex(index)}
-                className={`group cursor-pointer rounded-3xl border p-6 sm:p-8 transition-all duration-500 ${
+                className={`group cursor-pointer rounded-3xl border p-6 sm:p-7 transition-all duration-500 ${
                   isActive
-                    ? "border-[#C59B40]/60 bg-[#EFEAE0]/90 shadow-[0_24px_60px_-24px_rgba(8,28,21,0.18)]"
-                    : "border-[#C59B40]/20 bg-[#F7F4EC] opacity-75 hover:opacity-100"
+                    ? "border-[#C59B40]/65 bg-[#FBF9F4]/95 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.9),0_26px_60px_-20px_rgba(8,28,21,0.2)]"
+                    : "border-[#C59B40]/20 bg-[#F7F4EC]/80 opacity-80 hover:opacity-100"
                 }`}
               >
                 <div className="flex items-center justify-between gap-4">
@@ -119,15 +119,15 @@ export function StickyShowcase() {
                   </span>
                 </div>
 
-                <h3 className="mt-4 font-serif text-2xl sm:text-3xl font-semibold leading-snug text-[#081C15]">
+                <h3 className="mt-3 font-serif text-2xl sm:text-3xl font-semibold leading-snug text-[#081C15]">
                   {chapter.title}
                 </h3>
 
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-[#515C56]">
+                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-[#515C56]">
                   {chapter.description}
                 </p>
 
-                <ul className="mt-5 space-y-2 border-t border-[#C59B40]/20 pt-4">
+                <ul className="mt-4 space-y-2 border-t border-[#C59B40]/20 pt-4">
                   {chapter.highlights.map((item) => (
                     <li
                       key={item}
@@ -140,8 +140,8 @@ export function StickyShowcase() {
                 </ul>
 
                 {/* Inline Screenshot on Mobile / Tablet */}
-                <div className="mt-7 lg:hidden flex justify-center">
-                  <div className="w-[235px] rounded-[34px] border-[3px] border-[#C59B40]/50 bg-[#081C15] p-2 shadow-xl">
+                <div className="mt-6 lg:hidden flex justify-center">
+                  <div className="w-[235px] rounded-[34px] border-[3px] border-[#C59B40]/55 bg-[#081C15] p-2 shadow-2xl">
                     <div className="overflow-hidden rounded-[26px] aspect-[9/19.5]">
                       <img
                         src={assetPath(chapter.image)}
@@ -156,26 +156,44 @@ export function StickyShowcase() {
           })}
         </div>
 
-        {/* Sticky Titanium-Gold Device Showcase on Desktop */}
-        <div className="hidden lg:flex lg:col-span-5 sticky top-28 flex-col items-center">
-          <div className="relative rounded-[44px] border-[3px] border-[#C59B40]/60 bg-gradient-to-b from-[#0D2C22] to-[#05140F] p-3 shadow-[0_40px_90px_-20px_rgba(8,28,21,0.45)] w-[308px]">
-            <div className="relative overflow-hidden rounded-[33px] bg-[#081C15] aspect-[9/19.5]">
-              <AnimatePresence mode="wait">
-                <motion.img
-                  key={activeChapter.image}
-                  src={assetPath(activeChapter.image)}
-                  alt={activeChapter.alt}
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 1.03 }}
-                  transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-                  className="absolute inset-0 h-full w-full object-cover object-top"
+        {/* Sticky 3D Floating Titanium-Gold Device Showcase */}
+        <div
+          className="hidden lg:flex lg:col-span-5 sticky top-24 flex-col items-center"
+          style={{ perspective: 1200 }}
+        >
+          <div className="relative">
+            {/* Soft 3D plinth floor shadow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-7 left-1/2 -translate-x-1/2 w-[260px] h-10 rounded-full bg-[#081C15]/35 blur-xl"
+            />
+            <div
+              className="relative rounded-[44px] border-[3px] border-[#DFC07A]/65 bg-gradient-to-b from-[#13382B] to-[#05140F] p-3 [box-shadow:inset_0_1px_0_rgba(255,240,200,0.5),0_45px_95px_-20px_rgba(8,28,21,0.52)] w-[308px]"
+              style={{ transform: "rotateY(-6deg) rotateX(2deg)" }}
+            >
+              <div className="relative overflow-hidden rounded-[33px] bg-[#081C15] aspect-[9/19.5]">
+                <AnimatePresence mode="wait">
+                  <motion.img
+                    key={activeChapter.image}
+                    src={assetPath(activeChapter.image)}
+                    alt={activeChapter.alt}
+                    initial={{ opacity: 0, scale: 0.94, rotateY: -10 }}
+                    animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+                    exit={{ opacity: 0, scale: 1.03, rotateY: 6 }}
+                    transition={{ duration: 0.44, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute inset-0 h-full w-full object-cover object-top will-change-transform"
+                  />
+                </AnimatePresence>
+                {/* Glass rim reflection */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.12]"
                 />
-              </AnimatePresence>
+              </div>
             </div>
           </div>
 
-          <div className="mt-5 flex items-center gap-2">
+          <div className="mt-9 flex items-center gap-2">
             {CHAPTERS.map((chapter, idx) => (
               <button
                 key={chapter.number}

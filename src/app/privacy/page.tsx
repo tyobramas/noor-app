@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <section className="pt-28 sm:pt-36 pb-12 border-b border-[#C59B40]/25 bg-[#EFEAE0]/60">
         <div className="mx-auto max-w-4xl px-5 sm:px-8">
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E6F2B]">
-            Dokumen Kepatuhan Google Play Console
+            Perlindungan Data Pengguna
           </span>
           <h1 className="mt-3 font-serif text-4xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
             Kebijakan Privasi &amp; Perlindungan Data
@@ -213,10 +213,10 @@ export default function PrivacyPage() {
               <p className="text-sm sm:text-base">
                 <strong>Email:</strong>{" "}
                 <a
-                  href="mailto:bramastyo.kusumo@gmail.com"
+                  href="mailto:bramastyokusumo@gmail.com"
                   className="text-[#8E6F2B] underline underline-offset-4 hover:text-[#081C15]"
                 >
-                  bramastyo.kusumo@gmail.com
+                  bramastyokusumo@gmail.com
                 </a>
               </p>
             </div>
@@ -346,10 +346,10 @@ export default function PrivacyPage() {
               <p className="text-sm sm:text-base leading-relaxed text-[#2C3530]">
                 For privacy inquiries or data questions, contact:{" "}
                 <a
-                  href="mailto:bramastyo.kusumo@gmail.com"
+                  href="mailto:bramastyokusumo@gmail.com"
                   className="text-[#8E6F2B] underline underline-offset-4 hover:text-[#081C15]"
                 >
-                  bramastyo.kusumo@gmail.com
+                  bramastyokusumo@gmail.com
                 </a>
               </p>
             </div>

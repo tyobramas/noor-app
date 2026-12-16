@@ -1,9 +1,8 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowUpRight, FileText, ShieldCheck } from "lucide-react";
+import { ArrowUp, Smartphone } from "lucide-react";
 import { assetPath } from "@/lib/asset";
 
 const PILLARS = [
@@ -20,7 +19,7 @@ const PILLARS = [
   {
     code: "03",
     title: "Offline-First Tanpa Akun & Iklan",
-    body: "Seluruh penanda baca, catatan Ramadhan, dan preferensi disimpan lokal di perangkat. Zero ad SDKs dan zero tracking.",
+    body: "Seluruh penanda baca, catatan Ramadhan, dan preferensi disimpan lokal di perangkat — cepat, tenang, dan bebas gangguan.",
   },
   {
     code: "04",
@@ -37,18 +36,19 @@ export function TrustSection() {
     offset: ["start end", "end start"],
   });
 
+  const bgY = useTransform(scrollYProgress, [0, 1], [-25, 25]);
   const haloScale = useTransform(scrollYProgress, [0, 1], [0.85, 1.15]);
-  const logoY = useTransform(scrollYProgress, [0, 1], [18, -18]);
+  const logoY = useTransform(scrollYProgress, [0, 1], [20, -20]);
 
   return (
-    <section className="mx-auto max-w-6xl px-5 sm:px-8 pb-20 sm:pb-28">
+    <section className="mx-auto max-w-7xl px-5 sm:px-8 pb-14 sm:pb-20">
       {/* 4-Pillar Editorial Grid Separated by Antique Gold Hairlines */}
-      <div className="border-t border-b border-[#C59B40]/35 py-14 sm:py-16">
-        <div className="max-w-2xl mb-10">
+      <div className="border-t border-b border-[#C59B40]/35 py-10 sm:py-12">
+        <div className="max-w-2xl mb-8">
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E6F2B]">
-            Amanah &amp; Transparansi Data
+            Amanah &amp; Transparansi Konten
           </span>
-          <h2 className="mt-2 font-serif text-3xl sm:text-4xl font-medium text-[#081C15]">
+          <h2 className="mt-1.5 font-serif text-3xl sm:text-4xl font-medium text-[#081C15]">
             Dibangun atas Dasar <span className="italic">Kepercayaan Umat</span>
           </h2>
         </div>
@@ -61,15 +61,15 @@ export function TrustSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.25 }}
               transition={{ duration: 0.5, delay: idx * 0.08 }}
-              className="py-6 md:py-2 md:px-6 first:pl-0 last:pr-0"
+              className="py-5 md:py-2 md:px-6 first:pl-0 last:pr-0"
             >
               <span className="font-serif text-xl font-semibold text-[#C59B40]">
                 {pillar.code}
               </span>
-              <h3 className="mt-3 font-serif text-2xl font-medium leading-snug text-[#081C15]">
+              <h3 className="mt-2.5 font-serif text-2xl font-medium leading-snug text-[#081C15]">
                 {pillar.title}
               </h3>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#515C56]">
+              <p className="mt-2 text-sm leading-relaxed text-[#515C56]">
                 {pillar.body}
               </p>
             </motion.div>
@@ -77,63 +77,78 @@ export function TrustSection() {
         </div>
       </div>
 
-      {/* Closing Dark Emerald Sanctuary CTA */}
+      {/* Closing Dark Emerald Sanctuary */}
       <div
         ref={sanctuaryRef}
-        className="relative mt-16 overflow-hidden rounded-[32px] bg-[#081C15] px-7 py-14 sm:px-14 sm:py-16 text-center text-[#F7F4EC] shadow-[0_35px_85px_-25px_rgba(8,28,21,0.5)]"
+        className="relative mt-12 overflow-hidden rounded-[32px] border border-[#DFC07A]/35 bg-[#05140E] px-7 py-12 sm:px-14 sm:py-16 text-center text-[#F7F4EC] [box-shadow:inset_0_1px_0_rgba(255,236,188,0.28),0_38px_90px_-24px_rgba(5,20,14,0.65)]"
       >
+        <motion.img
+          style={{ y: bgY }}
+          src={assetPath("/assets/cinema-sanctuary-bg.png")}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-55 will-change-transform"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#05140E]/65"
+        />
+
         <motion.div
           style={{ scale: haloScale }}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] rounded-full"
-          animate={{ opacity: [0.65, 0.9, 0.65] }}
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] rounded-full"
+          animate={{ opacity: [0.6, 0.9, 0.6] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         >
           <div
             className="w-full h-full rounded-full"
             style={{
               background:
-                "radial-gradient(circle, rgba(197, 155, 64, 0.22) 0%, rgba(8, 28, 21, 0) 70%)",
+                "radial-gradient(circle, rgba(197, 155, 64, 0.25) 0%, rgba(5, 20, 14, 0) 70%)",
             }}
           />
         </motion.div>
 
         <div className="relative z-10 flex flex-col items-center">
-          <motion.img
-            style={{ y: logoY }}
-            src={assetPath("/assets/noor-logo.png")}
-            alt="Lambang resmi Noor"
-            className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_12px_30px_rgba(197,155,64,0.35)]"
-          />
+          <div className="relative flex flex-col items-center">
+            <motion.img
+              style={{ y: logoY }}
+              src={assetPath("/assets/noor-logo.png")}
+              alt="Lambang resmi Noor"
+              className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_18px_36px_rgba(197,155,64,0.45)]"
+            />
+            <div
+              aria-hidden="true"
+              className="mt-1 h-2.5 w-20 rounded-full bg-[#DFC07A]/25 blur-md"
+            />
+          </div>
 
-          <div className="mt-5 font-arabic text-2xl text-[#DFC07A]">
+          <div className="mt-4 font-arabic text-2xl text-[#DFC07A]">
             نُورُ الإِيمَانِ
           </div>
           <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-medium max-w-2xl leading-tight">
-            Kepatuhan Privasi &amp; Transparansi Sumber untuk{" "}
-            <span className="italic text-[#DFC07A]">Google Play Store</span>
+            Hadir Menemani Setiap{" "}
+            <span className="italic text-[#DFC07A]">Langkah Ibadah</span> Anda.
           </h2>
-          <p className="mt-4 max-w-xl text-sm sm:text-base text-[#F7F4EC]/75 leading-relaxed">
-            Baca dokumen resmi Kebijakan Privasi dwibahasa serta Sumber Rujukan
-            &amp; Disclaimer aplikasi Noor (<code>com.noor.muslim.app</code>).
+          <p className="mt-3.5 max-w-2xl text-sm sm:text-base text-[#F7F4EC]/78 leading-relaxed">
+            Mushaf Al-Qur&apos;an LPMQ Kemenag RI, jadwal sholat 6 fase langit,
+            kompas kiblat offline, 9 kitab hadits, dan Ramadhan Hub — dirancang
+            untuk ketenangan dan presisi.
           </p>
 
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              href="/privacy"
-              className="inline-flex items-center gap-2 rounded-full bg-[#C59B40] px-7 py-3.5 text-sm font-semibold text-[#081C15] hover:bg-[#DFC07A] transition-colors"
+          <div className="mt-8 flex flex-wrap justify-center gap-3.5">
+            <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#DFC07A] to-[#C59B40] px-7 py-3.5 text-sm font-semibold text-[#081C15] shadow-[inset_0_1px_0_rgba(255,248,225,0.6),0_16px_35px_-10px_rgba(197,155,64,0.6)]">
+              <Smartphone className="w-4 h-4" />
+              Segera Hadir di Google Play
+            </span>
+            <a
+              href="#"
+              className="inline-flex items-center gap-2 rounded-full border border-[#DFC07A]/40 bg-[#0A221A]/80 backdrop-blur-md px-6 py-3.5 text-sm font-medium text-[#F7F4EC] hover:border-[#DFC07A] transition-colors"
             >
-              <ShieldCheck className="w-4 h-4" />
-              Baca Kebijakan Privasi
-              <ArrowUpRight className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/terms"
-              className="inline-flex items-center gap-2 rounded-full border border-[#C59B40]/45 bg-[#0D2C22]/70 px-6 py-3.5 text-sm font-medium text-[#F7F4EC] hover:border-[#DFC07A] transition-colors"
-            >
-              <FileText className="w-4 h-4 text-[#DFC07A]" />
-              Sumber &amp; Disclaimer
-            </Link>
+              <ArrowUp className="w-4 h-4 text-[#DFC07A]" />
+              Kembali ke Atas
+            </a>
           </div>
         </div>
       </div>

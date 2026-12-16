@@ -10,12 +10,11 @@ const PHASES = [
     label: "Subuh",
     window: "04:18 — 05:38 WIB",
     arabic: "الفَجْر",
-    headline: "Fajar Fajar Shadiq & Peringatan Sahur",
+    headline: "Fajar Shadiq & Peringatan Sahur",
     caption:
       "Langit fajar biru tua keemasan mengawali hari dengan pengingat Imsak, Subuh, serta Al-Ma'tsurat Pagi.",
     gradient:
       "linear-gradient(135deg, #102542 0%, #1E3A5F 56%, #B8864D 100%)",
-    accent: "#F3D38A",
     nextPrayer: "Terbit",
     countdown: "01:14:20",
     progress: 0.18,
@@ -31,7 +30,6 @@ const PHASES = [
       "Gradien Zamrud cerah bernuansa sejuk membantu Anda berhenti sejenak menunaikan kewajiban Dzuhur.",
     gradient:
       "linear-gradient(135deg, #0D3B2E 0%, #145A46 56%, #C59B40 100%)",
-    accent: "#DFC07A",
     nextPrayer: "Ashar",
     countdown: "02:38:45",
     progress: 0.44,
@@ -47,7 +45,6 @@ const PHASES = [
       "Nuansa kuning keemasan hangat menemani transisi sore hingga pengingat Al-Ma'tsurat Petang.",
     gradient:
       "linear-gradient(135deg, #1C3D34 0%, #5F5432 56%, #D49B42 100%)",
-    accent: "#FFE29A",
     nextPrayer: "Maghrib",
     countdown: "01:42:10",
     progress: 0.64,
@@ -63,7 +60,6 @@ const PHASES = [
       "Langit senja tembaga-lembayung menjadi penanda waktu berbuka puasa dan adzan Maghrib tepat waktu.",
     gradient:
       "linear-gradient(135deg, #2D1B2E 0%, #6D323A 56%, #D98A4E 100%)",
-    accent: "#F8C385",
     nextPrayer: "Isya",
     countdown: "00:54:12",
     progress: 0.8,
@@ -79,7 +75,6 @@ const PHASES = [
       "Dominasi Zamrud malam yang ramah mata, cocok untuk melanjutkan target khatam harian dan surat Al-Mulk.",
     gradient:
       "linear-gradient(135deg, #081C15 0%, #0D2C22 56%, #1B4332 100%)",
-    accent: "#DFC07A",
     nextPrayer: "Tahajud",
     countdown: "03:45:00",
     progress: 0.9,
@@ -95,7 +90,6 @@ const PHASES = [
       "Palet malam paling hening untuk qiyamul lail, munajat 10 malam terakhir Ramadhan, dan persiapan Sahur.",
     gradient:
       "linear-gradient(135deg, #040E0B 0%, #091E18 56%, #16362B 100%)",
-    accent: "#DFC07A",
     nextPrayer: "Subuh",
     countdown: "01:28:15",
     progress: 0.06,
@@ -109,13 +103,16 @@ export function AtmosphereShowcase() {
   const Icon = current.icon;
 
   return (
-    <section className="relative mx-auto max-w-6xl px-5 sm:px-8 py-16 sm:py-24">
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+    <section
+      id="atmosfer"
+      className="relative mx-auto max-w-7xl px-5 sm:px-8 py-12 sm:py-16"
+    >
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
         <div>
           <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#8E6F2B]">
             Atmosfer Dinamis &amp; Widget Layar Utama
           </span>
-          <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
+          <h2 className="mt-1.5 font-serif text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-[#081C15]">
             Berubah Mengikuti <span className="italic">Langit Waktu Sholat</span>
           </h2>
         </div>
@@ -127,7 +124,7 @@ export function AtmosphereShowcase() {
       </div>
 
       {/* Interactive Phase Switcher */}
-      <div className="flex flex-wrap gap-2 mb-8">
+      <div className="flex flex-wrap gap-2 mb-6">
         {PHASES.map((phase, index) => {
           const isActive = index === activeIndex;
           return (
@@ -138,14 +135,14 @@ export function AtmosphereShowcase() {
               className={`relative rounded-full px-4 py-2 text-xs sm:text-sm font-medium transition-colors ${
                 isActive
                   ? "text-[#081C15]"
-                  : "text-[#515C56] hover:text-[#081C15] bg-[#EFEAE0]/80"
+                  : "text-[#515C56] hover:text-[#081C15] bg-[#EFEAE0]/90 border border-[#C59B40]/20"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="phase-active-pill"
                   transition={{ type: "spring", stiffness: 360, damping: 32 }}
-                  className="absolute inset-0 rounded-full bg-[#C59B40] shadow-sm"
+                  className="absolute inset-0 rounded-full bg-gradient-to-b from-[#DFC07A] to-[#C59B40] shadow-[inset_0_1px_0_rgba(255,248,225,0.6),0_8px_18px_-6px_rgba(197,155,64,0.5)]"
                 />
               )}
               <span className="relative z-10">{phase.label}</span>
@@ -154,11 +151,11 @@ export function AtmosphereShowcase() {
         })}
       </div>
 
-      {/* Atmospheric Preview Card + Widget Mockup */}
+      {/* 3D Elevated Atmospheric Preview Card + Widget Mockup */}
       <motion.div
         animate={{ background: current.gradient }}
         transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-        className="relative overflow-hidden rounded-[28px] border border-[#C59B40]/30 p-7 sm:p-11 text-[#F7F4EC] shadow-[0_30px_70px_-20px_rgba(8,28,21,0.35)]"
+        className="relative overflow-hidden rounded-[28px] border border-[#DFC07A]/35 p-7 sm:p-10 text-[#F7F4EC] [box-shadow:inset_0_1px_0_rgba(255,236,188,0.28),0_35px_80px_-20px_rgba(8,28,21,0.45)]"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
@@ -178,20 +175,24 @@ export function AtmosphereShowcase() {
                     {current.arabic}
                   </span>
                 </div>
-                <h3 className="mt-4 font-serif text-3xl sm:text-4xl font-medium leading-tight">
+                <h3 className="mt-3 font-serif text-3xl sm:text-4xl font-medium leading-tight">
                   {current.headline}
                 </h3>
-                <p className="mt-3 max-w-xl text-sm sm:text-base text-[#F7F4EC]/80 leading-relaxed">
+                <p className="mt-2.5 max-w-xl text-sm sm:text-base text-[#F7F4EC]/82 leading-relaxed">
                   {current.caption}
                 </p>
               </motion.div>
             </AnimatePresence>
           </div>
 
-          {/* Interactive Android Home Widget Replica */}
-          <div className="lg:col-span-5">
-            <div className="rounded-3xl border border-white/20 bg-black/25 backdrop-blur-md p-5 shadow-2xl">
-              <div className="flex items-center justify-between text-xs text-white/75">
+          {/* 3D Elevated Android Home Widget Replica */}
+          <div className="lg:col-span-5 [perspective:1000px]">
+            <motion.div
+              whileHover={{ y: -4, rotateX: 2, rotateY: -2 }}
+              transition={{ type: "spring", stiffness: 260, damping: 24 }}
+              className="rounded-3xl border border-white/25 bg-black/32 backdrop-blur-xl p-5 [box-shadow:inset_0_1px_0_rgba(255,255,255,0.22),0_28px_55px_-12px_rgba(0,0,0,0.65)]"
+            >
+              <div className="flex items-center justify-between text-xs text-white/78">
                 <span>Jakarta Pusat • Metode Kemenag</span>
                 <span className="font-semibold text-[#DFC07A]">
                   Menuju {current.nextPrayer}
@@ -202,21 +203,21 @@ export function AtmosphereShowcase() {
                 <div className="font-serif text-3xl font-semibold tracking-tight text-white">
                   {current.countdown}
                 </div>
-                <span className="text-[11px] uppercase tracking-wider text-white/65">
+                <span className="text-[11px] uppercase tracking-wider text-white/68">
                   Fase {current.label}
                 </span>
               </div>
 
               {/* Solar Timeline Nodes */}
-              <div className="mt-6">
+              <div className="mt-5">
                 <div className="relative h-1.5 w-full rounded-full bg-white/15 overflow-hidden">
                   <motion.div
                     animate={{ width: `${current.progress * 100}%` }}
                     transition={{ type: "spring", stiffness: 220, damping: 28 }}
-                    className="h-full rounded-full bg-[#DFC07A]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#C59B40] to-[#FFE29A]"
                   />
                 </div>
-                <div className="mt-3 grid grid-cols-6 text-[10px] text-white/70 text-center">
+                <div className="mt-3 grid grid-cols-6 text-[10px] text-white/72 text-center">
                   {PHASES.map((p, idx) => (
                     <span
                       key={p.id}
@@ -229,7 +230,7 @@ export function AtmosphereShowcase() {
                   ))}
                 </div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </motion.div>

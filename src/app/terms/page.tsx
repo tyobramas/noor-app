@@ -111,10 +111,10 @@ export default function TermsPage() {
             <p className="text-sm sm:text-base">
               <strong>Email Koreksi Konten:</strong>{" "}
               <a
-                href="mailto:bramastyo.kusumo@gmail.com?subject=Laporan%20Koreksi%20Konten%20Noor"
+                href="mailto:bramastyokusumo@gmail.com?subject=Laporan%20Koreksi%20Konten%20Noor"
                 className="text-[#8E6F2B] underline underline-offset-4 hover:text-[#081C15]"
               >
-                bramastyo.kusumo@gmail.com
+                bramastyokusumo@gmail.com
               </a>
             </p>
           </section>

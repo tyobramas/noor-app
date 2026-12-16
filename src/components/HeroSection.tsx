@@ -1,9 +1,14 @@
 "use client";
 
 import { useRef } from "react";
-import Link from "next/link";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDownRight, ShieldCheck, Sparkles, WifiOff } from "lucide-react";
+import {
+  motion,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
+import { ArrowDownRight, BookOpen, Sparkles, WifiOff } from "lucide-react";
 import { assetPath } from "@/lib/asset";
 
 export function HeroSection() {
@@ -14,75 +19,90 @@ export function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  // Scroll-linked Shrink transition of the whole dark emerald sanctuary frame
-  const containerScale = useTransform(scrollYProgress, [0, 1], [1, 0.93]);
-  const containerRadius = useTransform(scrollYProgress, [0, 1], [0, 40]);
-  const containerY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  // Scroll-linked Shrink transition of the dark emerald sanctuary stage
+  const containerScale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const containerRadius = useTransform(scrollYProgress, [0, 1], [0, 38]);
+  const containerY = useTransform(scrollYProgress, [0, 1], [0, 28]);
 
-  // Multi-layer parallax layers
-  const copyY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const copyOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0.18]);
-  const phoneY = useTransform(scrollYProgress, [0, 1], [0, -85]);
-  const phoneScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
-  const phoneRotateX = useTransform(scrollYProgress, [0, 1], [7, 0]);
-  const cardTopY = useTransform(scrollYProgress, [0, 1], [0, -120]);
-  const cardBottomY = useTransform(scrollYProgress, [0, 1], [0, -45]);
-  const mandalaY = useTransform(scrollYProgress, [0, 1], [0, 75]);
-  const mandalaRotate = useTransform(scrollYProgress, [0, 1], [0, 18]);
+  // Architectural PNG parallax layer
+  const bgY = useTransform(scrollYProgress, [0, 1], [0, 95]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.14]);
+
+  // Content & multi-phone parallax velocities
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -52]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.2]);
+  const centerPhoneY = useTransform(scrollYProgress, [0, 1], [0, -85]);
+  const centerPhoneScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
+  const backLeftY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const backRightY = useTransform(scrollYProgress, [0, 1], [0, -30]);
+  const badgeLeftY = useTransform(scrollYProgress, [0, 1], [0, -100]);
+  const badgeRightY = useTransform(scrollYProgress, [0, 1], [0, -65]);
+
+  // Interactive 3D mouse-tilt for the 3-phone stage
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const tiltRotateY = useSpring(
+    useTransform(mouseX, [-0.5, 0.5], [-8, 8]),
+    { stiffness: 140, damping: 22 }
+  );
+  const tiltRotateX = useSpring(
+    useTransform(mouseY, [-0.5, 0.5], [7, -7]),
+    { stiffness: 140, damping: 22 }
+  );
+
+  function handleStagePointerMove(e: React.PointerEvent<HTMLDivElement>) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  }
+
+  function handleStagePointerLeave() {
+    mouseX.set(0);
+    mouseY.set(0);
+  }
 
   return (
-    <section ref={heroRef} className="relative bg-[#F7F4EC] pt-0 pb-6 sm:pb-12">
+    <section ref={heroRef} className="relative bg-[#F7F4EC] pt-0 pb-4 sm:pb-8">
       <motion.div
         style={{
           scale: containerScale,
           borderRadius: containerRadius,
           y: containerY,
         }}
-        className="relative overflow-hidden bg-[#081C15] text-[#F7F4EC] shadow-[0_35px_90px_-25px_rgba(8,28,21,0.55)] will-change-transform"
+        className="relative overflow-hidden bg-[#05140E] text-[#F7F4EC] shadow-[0_40px_100px_-25px_rgba(5,20,14,0.68)] will-change-transform"
       >
-        {/* Subtle Sanctuary Lighting & Geometric Star Pattern */}
+        {/* Architectural PNG Backdrop with Scroll Depth Parallax (Zero SVG) */}
+        <motion.img
+          style={{ y: bgY, scale: bgScale }}
+          src={assetPath("/assets/hero-sanctuary-bg.png")}
+          alt=""
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right opacity-85 will-change-transform"
+        />
+
+        {/* Directional emerald scrim for sharp typographic legibility */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(65% 55% at 74% 28%, rgba(197, 155, 64, 0.16) 0%, rgba(13, 44, 34, 0.45) 45%, rgba(8, 28, 21, 0) 100%)",
-          }}
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05140E]/92 via-[#05140E]/58 to-[#05140E]/15"
         />
-        <motion.div
-          style={{ y: mandalaY, rotate: mandalaRotate }}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-40 -top-36 w-[620px] h-[620px] opacity-[0.07]"
-        >
-          <svg viewBox="0 0 200 200" fill="none" className="w-full h-full">
-            <g stroke="#DFC07A" strokeWidth="0.6">
-              <circle cx="100" cy="100" r="94" />
-              <circle cx="100" cy="100" r="70" />
-              <rect x="44" y="44" width="112" height="112" />
-              <rect
-                x="44"
-                y="44"
-                width="112"
-                height="112"
-                transform="rotate(45 100 100)"
-              />
-              <polygon points="100,12 122,78 188,100 122,122 100,188 78,122 12,100 78,78" />
-            </g>
-          </svg>
-        </motion.div>
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#05140E]/85 to-transparent"
+        />
 
-        <div className="relative mx-auto max-w-6xl px-5 sm:px-8 pt-28 sm:pt-36 pb-20 sm:pb-24">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+        <div className="relative mx-auto max-w-7xl px-5 sm:px-8 pt-24 sm:pt-28 pb-12 sm:pb-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
             {/* Editorial Copy Column */}
             <motion.div
               style={{ y: copyY, opacity: copyOpacity }}
-              className="lg:col-span-7 flex flex-col items-start"
+              className="lg:col-span-6 flex flex-col items-start"
             >
               <motion.div
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                className="inline-flex items-center gap-3 rounded-full border border-[#C59B40]/35 bg-[#0D2C22]/75 px-4 py-1.5 text-xs tracking-[0.14em] uppercase text-[#DFC07A]"
+                className="inline-flex items-center gap-3 rounded-full border border-[#DFC07A]/35 bg-[#081C15]/80 backdrop-blur-md px-4 py-1.5 text-xs tracking-[0.14em] uppercase text-[#DFC07A] shadow-[inset_0_1px_0_rgba(255,236,188,0.22)]"
               >
                 <span className="font-arabic text-base tracking-normal text-[#DFC07A]">
                   نُورُ الإِيمَانِ
@@ -96,10 +116,10 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.8,
-                  delay: 0.1,
+                  delay: 0.08,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-7 font-serif text-4xl sm:text-6xl lg:text-[4.15rem] font-medium leading-[1.06] tracking-[-0.02em] text-[#F7F4EC]"
+                className="mt-6 font-serif text-4xl sm:text-6xl lg:text-[4.2rem] font-medium leading-[1.05] tracking-[-0.02em] text-[#F7F4EC]"
               >
                 Ketenangan Ibadah dalam{" "}
                 <span className="italic text-[#DFC07A]">Cahaya Presisi</span>.
@@ -110,10 +130,10 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.8,
-                  delay: 0.2,
+                  delay: 0.18,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#F7F4EC]/78"
+                className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#F7F4EC]/80"
               >
                 Mushaf Al-Qur&apos;an resmi LPMQ Kemenag RI (6.236 ayat) 100%
                 offline, jadwal sholat &amp; imsakiyah presisi dengan langit 6
@@ -126,39 +146,39 @@ export function HeroSection() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{
                   duration: 0.8,
-                  delay: 0.3,
+                  delay: 0.26,
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="mt-9 flex flex-wrap items-center gap-4"
+                className="mt-8 flex flex-wrap items-center gap-3.5"
               >
                 <a
                   href="#fitur"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#C59B40] px-7 py-3.5 text-sm font-semibold text-[#081C15] shadow-[0_14px_34px_-10px_rgba(197,155,64,0.65)] hover:bg-[#DFC07A] transition-colors"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-gradient-to-b from-[#DFC07A] to-[#C59B40] px-7 py-3.5 text-sm font-semibold text-[#081C15] shadow-[inset_0_1px_0_rgba(255,248,225,0.6),0_18px_38px_-10px_rgba(197,155,64,0.65)] hover:brightness-105 transition-all"
                 >
                   Jelajahi Fitur Utama
                   <ArrowDownRight className="w-4 h-4" />
                 </a>
-                <Link
-                  href="/privacy"
-                  className="inline-flex items-center gap-2 rounded-full border border-[#C59B40]/45 bg-[#0D2C22]/55 px-6 py-3.5 text-sm font-medium text-[#F7F4EC] hover:border-[#DFC07A] hover:bg-[#0D2C22] transition-colors"
+                <a
+                  href="#mushaf"
+                  className="inline-flex items-center gap-2 rounded-full border border-[#DFC07A]/40 bg-[#0A221A]/75 backdrop-blur-md px-6 py-3.5 text-sm font-medium text-[#F7F4EC] shadow-[inset_0_1px_0_rgba(255,236,188,0.18)] hover:border-[#DFC07A] hover:bg-[#0D2C22] transition-all"
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#DFC07A]" />
-                  Kebijakan Privasi
-                </Link>
+                  <BookOpen className="w-4 h-4 text-[#DFC07A]" />
+                  Lihat Mode Mushaf
+                </a>
               </motion.div>
 
               {/* Editorial Proof Strip */}
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
-                transition={{ duration: 0.9, delay: 0.45 }}
-                className="mt-12 pt-8 border-t border-white/10 grid grid-cols-3 gap-6 sm:gap-10 w-full max-w-lg"
+                transition={{ duration: 0.9, delay: 0.4 }}
+                className="mt-10 pt-7 border-t border-white/12 grid grid-cols-3 gap-6 sm:gap-10 w-full max-w-lg"
               >
                 <div>
                   <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#DFC07A]">
                     6.236
                   </div>
-                  <div className="mt-1 text-xs text-[#F7F4EC]/65">
+                  <div className="mt-0.5 text-xs text-[#F7F4EC]/70">
                     Ayat LPMQ Offline
                   </div>
                 </div>
@@ -166,7 +186,7 @@ export function HeroSection() {
                   <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#DFC07A]">
                     9 Kitab
                   </div>
-                  <div className="mt-1 text-xs text-[#F7F4EC]/65">
+                  <div className="mt-0.5 text-xs text-[#F7F4EC]/70">
                     Kutubut Tis&apos;ah
                   </div>
                 </div>
@@ -174,80 +194,139 @@ export function HeroSection() {
                   <div className="font-serif text-2xl sm:text-3xl font-semibold text-[#DFC07A]">
                     0 Iklan
                   </div>
-                  <div className="mt-1 text-xs text-[#F7F4EC]/65">
+                  <div className="mt-0.5 text-xs text-[#F7F4EC]/70">
                     Tanpa Pelacakan
                   </div>
                 </div>
               </motion.div>
             </motion.div>
 
-            {/* Parallax Flagship Phone Column */}
-            <div className="lg:col-span-5 relative flex justify-center lg:justify-end [perspective:1200px]">
-              {/* Parallax Floating Card 1 */}
-              <motion.div
-                style={{ y: cardTopY }}
-                initial={{ opacity: 0, x: -24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.35 }}
-                className="hidden sm:flex items-center gap-3 absolute -left-4 lg:-left-10 top-12 z-20 rounded-2xl border border-[#C59B40]/35 bg-[#081C15]/85 backdrop-blur-xl px-4 py-3 shadow-2xl"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C59B40]/20 text-[#DFC07A]">
-                  <WifiOff className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-[#F7F4EC]">
-                    100% Offline-First
-                  </div>
-                  <div className="text-[11px] text-[#F7F4EC]/68">
-                    Mushaf, Kiblat &amp; Hisab Lokal
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Main Device Frame with 3D Scroll Parallax */}
+            {/* Interactive 3-Phone 3D Depth Stage */}
+            <div
+              onPointerMove={handleStagePointerMove}
+              onPointerLeave={handleStagePointerLeave}
+              className="lg:col-span-6 relative flex items-center justify-center py-4 sm:py-6"
+              style={{ perspective: 1400 }}
+            >
               <motion.div
                 style={{
-                  y: phoneY,
-                  scale: phoneScale,
-                  rotateX: phoneRotateX,
+                  rotateX: tiltRotateX,
+                  rotateY: tiltRotateY,
+                  transformStyle: "preserve-3d",
                 }}
-                initial={{ opacity: 0, y: 36 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{
-                  duration: 0.95,
-                  delay: 0.15,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="relative w-[268px] sm:w-[296px] rounded-[40px] border-[3px] border-[#C59B40]/55 bg-[#04110C] p-2.5 shadow-[0_40px_100px_-20px_rgba(0,0,0,0.75)] will-change-transform"
+                className="relative flex items-center justify-center w-full max-w-[540px] h-[510px] sm:h-[580px]"
               >
-                <div className="relative overflow-hidden rounded-[31px] bg-[#081C15] aspect-[9/19.5]">
-                  <img
-                    src={assetPath("/assets/ss_home.jpg")}
-                    alt="Beranda aplikasi Noor menampilkan jadwal sholat 6 fase dan menu utama"
-                    className="h-full w-full object-cover object-top"
-                  />
-                </div>
-              </motion.div>
+                {/* Ambient Golden Floor Plinth Glow */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 w-[360px] h-16 rounded-full bg-black/75 blur-2xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[#C59B40]/14 blur-3xl"
+                />
 
-              {/* Parallax Floating Card 2 */}
-              <motion.div
-                style={{ y: cardBottomY }}
-                initial={{ opacity: 0, x: 24 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.9, delay: 0.45 }}
-                className="hidden sm:flex items-center gap-3 absolute -right-2 lg:-right-6 bottom-10 z-20 rounded-2xl border border-[#C59B40]/35 bg-[#081C15]/85 backdrop-blur-xl px-4 py-3 shadow-2xl"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C59B40]/20 text-[#DFC07A]">
-                  <Sparkles className="w-4 h-4" />
-                </div>
-                <div>
-                  <div className="text-xs font-semibold text-[#F7F4EC]">
-                    Widget 6 Fase Langit
+                {/* Back-Left Recessed Phone (Mode Mushaf) */}
+                <motion.div
+                  style={{ y: backLeftY }}
+                  initial={{ opacity: 0, x: -30 }}
+                  animate={{ opacity: 0.92, x: 0 }}
+                  transition={{ duration: 0.9, delay: 0.2 }}
+                  className="hidden sm:block absolute left-4 lg:left-2 top-10 -translate-x-6 -rotate-6 scale-[0.78] z-10 rounded-[36px] border-[2.5px] border-[#C59B40]/45 bg-[#04110C] p-2 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.85)] will-change-transform"
+                >
+                  <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
+                    <img
+                      src={assetPath("/assets/ss_quran_mushaf.jpg")}
+                      alt="Mode Mushaf Al-Qur'an LPMQ di aplikasi Noor"
+                      className="h-full w-full object-cover object-top"
+                    />
                   </div>
-                  <div className="text-[11px] text-[#F7F4EC]/68">
-                    Subuh hingga Tahajud Real-Time
+                </motion.div>
+
+                {/* Back-Right Recessed Phone (Kompas Kiblat) */}
+                <motion.div
+                  style={{ y: backRightY }}
+                  initial={{ opacity: 0, x: 30 }}
+                  animate={{ opacity: 0.92, x: 0 }}
+                  transition={{ duration: 0.9, delay: 0.25 }}
+                  className="hidden sm:block absolute right-4 lg:right-2 top-12 translate-x-6 rotate-6 scale-[0.78] z-10 rounded-[36px] border-[2.5px] border-[#C59B40]/45 bg-[#04110C] p-2 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.85)] will-change-transform"
+                >
+                  <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
+                    <img
+                      src={assetPath("/assets/ss_qibla.jpg")}
+                      alt="Kompas Kiblat offline aplikasi Noor"
+                      className="h-full w-full object-cover object-top"
+                    />
                   </div>
-                </div>
+                </motion.div>
+
+                {/* Center-Front Flagship Phone (Beranda) */}
+                <motion.div
+                  style={{ y: centerPhoneY, scale: centerPhoneScale }}
+                  initial={{ opacity: 0, y: 36 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.95,
+                    delay: 0.12,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className="relative z-20 w-[252px] sm:w-[276px] rounded-[42px] border-[3px] border-[#DFC07A]/70 bg-gradient-to-b from-[#173A2C] via-[#04110C] to-[#04110C] p-2.5 [box-shadow:inset_0_1px_0_rgba(255,240,200,0.55),0_45px_100px_-15px_rgba(0,0,0,0.9)] will-change-transform"
+                >
+                  <div className="relative overflow-hidden rounded-[32px] bg-[#081C15] aspect-[9/19.5]">
+                    <img
+                      src={assetPath("/assets/ss_home.jpg")}
+                      alt="Beranda aplikasi Noor menampilkan jadwal sholat 6 fase dan menu utama"
+                      className="h-full w-full object-cover object-top"
+                    />
+                    {/* Top glass sheen highlight */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.12]"
+                    />
+                  </div>
+                </motion.div>
+
+                {/* 3D Glass Floating Chip 1 — Clear of center phone UI */}
+                <motion.div
+                  style={{ y: badgeLeftY }}
+                  initial={{ opacity: 0, x: -24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.9, delay: 0.38 }}
+                  className="hidden sm:flex items-center gap-3 absolute left-0 bottom-5 z-30 rounded-2xl border border-[#DFC07A]/40 bg-[#071912]/90 backdrop-blur-2xl px-4 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.35),0_24px_45px_-12px_rgba(0,0,0,0.8)]"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#C59B40]/20 text-[#DFC07A]">
+                    <WifiOff className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-[#F7F4EC]">
+                      100% Offline-First
+                    </div>
+                    <div className="text-[11px] text-[#F7F4EC]/70">
+                      Mushaf, Kiblat &amp; Hisab Lokal
+                    </div>
+                  </div>
+                </motion.div>
+
+                {/* 3D Glass Floating Chip 2 — Clear of top-right screen */}
+                <motion.div
+                  style={{ y: badgeRightY }}
+                  initial={{ opacity: 0, x: 24 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.9, delay: 0.45 }}
+                  className="hidden sm:flex items-center gap-3 absolute -right-1 top-2 z-30 rounded-2xl border border-[#DFC07A]/40 bg-[#071912]/90 backdrop-blur-2xl px-4 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.35),0_24px_45px_-12px_rgba(0,0,0,0.8)]"
+                >
+                  <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#C59B40]/20 text-[#DFC07A]">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-xs font-semibold text-[#F7F4EC]">
+                      Widget 6 Fase Langit
+                    </div>
+                    <div className="text-[11px] text-[#F7F4EC]/70">
+                      Subuh hingga Tahajud Real-Time
+                    </div>
+                  </div>
+                </motion.div>
               </motion.div>
             </div>
           </div>

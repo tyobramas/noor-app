@@ -40,46 +40,56 @@ export function LandscapeMushafCinema() {
     offset: ["start end", "end start"],
   });
 
-  // Cinematic Shrink-In / Expand / Shrink-Out of the Landscape Frame
-  const frameScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.84, 1, 0.93]);
-  const frameRotateX = useTransform(scrollYProgress, [0, 0.48, 1], [8, 0, -4]);
+  // Cinematic 3D perspective tilt + shrink + background parallax
+  const bgY = useTransform(scrollYProgress, [0, 1], [-35, 35]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.04, 1.12]);
+  const frameScale = useTransform(scrollYProgress, [0, 0.45, 1], [0.84, 1, 0.94]);
+  const frameRotateX = useTransform(scrollYProgress, [0, 0.48, 1], [12, 0, -5]);
   const innerImageY = useTransform(scrollYProgress, [0, 1], [-22, 22]);
 
   return (
     <section
+      id="mushaf"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#081C15] py-20 sm:py-28 text-[#F7F4EC]"
+      className="relative overflow-hidden bg-[#05140E] py-14 sm:py-20 text-[#F7F4EC]"
     >
-      {/* Subtle architectural glow */}
+      {/* Vaulted Emerald Exhibition PNG Backdrop */}
+      <motion.img
+        style={{ y: bgY, scale: bgScale }}
+        src={assetPath("/assets/cinema-sanctuary-bg.png")}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-75 will-change-transform"
+      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(60% 50% at 50% 42%, rgba(197, 155, 64, 0.16) 0%, rgba(8, 28, 21, 0) 100%)",
-        }}
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_55%_at_50%_46%,rgba(197,155,64,0.16)_0%,rgba(5,20,14,0.72)_70%,rgba(5,20,14,0.95)_100%)]"
       />
 
-      <div className="relative mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#DFC07A]">
             Mode Mushaf Landscape
           </span>
-          <h2 className="mt-3 font-serif text-3xl sm:text-5xl font-medium leading-tight">
+          <h2 className="mt-2.5 font-serif text-3xl sm:text-5xl font-medium leading-tight">
             Mushaf Lebar, <span className="italic text-[#DFC07A]">Lega di Mata</span>
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#F7F4EC]/75 leading-relaxed">
+          <p className="mt-3 text-sm sm:text-base text-[#F7F4EC]/78 leading-relaxed">
             Putar layar ke posisi landscape saat bertadarus untuk bentang tulisan
             Arab yang luas dengan kontrol ukuran huruf instan dan bookmark sekali
             ketuk.
           </p>
         </div>
 
-        {/* Scroll-Linked Scaling Horizontal Bezel */}
-        <div className="mt-12 sm:mt-16 [perspective:1400px]">
+        {/* 3D Scroll-Linked Scaling Horizontal Bezel */}
+        <div className="relative mt-10 sm:mt-12 [perspective:1400px]">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none mx-auto max-w-3xl h-10 -mb-6 rounded-full bg-black/80 blur-2xl translate-y-6"
+          />
           <motion.div
             style={{ scale: frameScale, rotateX: frameRotateX }}
-            className="mx-auto max-w-4xl rounded-[30px] sm:rounded-[40px] border-[3px] border-[#C59B40]/60 bg-[#04100B] p-2.5 sm:p-4 shadow-[0_45px_110px_-20px_rgba(0,0,0,0.85)] will-change-transform"
+            className="mx-auto max-w-4xl rounded-[30px] sm:rounded-[40px] border-[3px] border-[#DFC07A]/65 bg-gradient-to-b from-[#163B2D] via-[#04100B] to-[#04100B] p-2.5 sm:p-4 [box-shadow:inset_0_1px_0_rgba(255,240,200,0.48),0_50px_115px_-20px_rgba(0,0,0,0.92)] will-change-transform"
           >
             <div className="relative overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#F7F4EC] aspect-[16/8.2]">
               <motion.img
@@ -88,26 +98,30 @@ export function LandscapeMushafCinema() {
                 alt="Mode Mushaf Landscape Al-Qur'an di aplikasi Noor lengkap dengan Tajwid dan pembatas Juz"
                 className="h-[112%] w-full object-cover object-center -mt-[4%]"
               />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.03] to-white/[0.14]"
+              />
             </div>
           </motion.div>
         </div>
 
-        {/* Feature Specs Below Bezel */}
-        <div className="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* 3D Glass Feature Specs Below Bezel */}
+        <div className="mt-10 sm:mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {LANDSCAPE_SPECS.map((spec) => {
             const Icon = spec.icon;
             return (
               <div
                 key={spec.title}
-                className="rounded-2xl border border-[#C59B40]/20 bg-[#0D2C22]/55 p-5"
+                className="rounded-2xl border border-[#DFC07A]/25 bg-[#071B14]/82 backdrop-blur-xl p-5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.16),0_20px_40px_-16px_rgba(0,0,0,0.65)]"
               >
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C59B40]/15 text-[#DFC07A]">
+                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#C59B40]/18 text-[#DFC07A]">
                   <Icon className="w-4 h-4" />
                 </div>
-                <h3 className="mt-4 font-serif text-xl font-medium text-[#F7F4EC]">
+                <h3 className="mt-3.5 font-serif text-xl font-medium text-[#F7F4EC]">
                   {spec.title}
                 </h3>
-                <p className="mt-2 text-xs sm:text-sm leading-relaxed text-[#F7F4EC]/72">
+                <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#F7F4EC]/74">
                   {spec.detail}
                 </p>
               </div>
