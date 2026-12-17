@@ -78,10 +78,10 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
             className="flex items-center gap-3 group shrink-0"
           >
             <img
-              src={assetPath("/assets/noor-logo.png")}
+              src={assetPath("/assets/noor-icon-c.png")}
               alt="Logo Noor"
-              className={`rounded-xl object-contain transition-all duration-300 ${
-                scrolled ? "w-8 h-8" : "w-9 h-9"
+              className={`rounded-xl object-cover border border-[#DFC07A]/55 shadow-[0_6px_18px_-4px_rgba(197,155,64,0.45)] transition-all duration-300 ${
+                scrolled ? "w-8 h-8" : "w-10 h-10"
               } group-hover:scale-105`}
             />
             <div className="flex flex-col leading-none">

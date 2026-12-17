@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   description:
     "Pendamping ibadah Muslim yang tenang, presisi, dan bebas iklan. Mushaf Al-Qur'an Kemenag RI 6.236 ayat 100% offline, 9 kitab hadits Kutubut Tis'ah, kompas kiblat, widget imsakiyah 6 fase waktu, dan asisten NISA AI.",
   icons: {
-    icon: assetPath("/assets/favicon.png"),
+    icon: assetPath("/assets/favicon-c.png"),
   },
 };
 

@@ -8,9 +8,9 @@ export function Footer() {
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 pb-6 border-b border-white/10">
           <Link href="/" className="inline-flex items-center gap-3">
             <img
-              src={assetPath("/assets/noor-logo.png")}
+              src={assetPath("/assets/noor-icon-c.png")}
               alt="Logo Noor"
-              className="w-8 h-8 object-contain"
+              className="w-9 h-9 rounded-xl object-cover border border-[#DFC07A]/45 shadow-md"
             />
             <div>
               <div className="font-serif text-base tracking-[0.22em] font-semibold text-[#F7F4EC]">

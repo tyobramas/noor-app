@@ -114,9 +114,9 @@ export function TrustSection() {
           <div className="relative flex flex-col items-center">
             <motion.img
               style={{ y: logoY }}
-              src={assetPath("/assets/noor-logo.png")}
+              src={assetPath("/assets/noor-icon-c.png")}
               alt="Lambang resmi Noor"
-              className="w-20 h-20 sm:w-24 sm:h-24 object-contain drop-shadow-[0_18px_36px_rgba(197,155,64,0.45)]"
+              className="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] object-cover border-2 border-[#DFC07A]/65 shadow-[0_24px_55px_-12px_rgba(197,155,64,0.55)]"
             />
             <div
               aria-hidden="true"
