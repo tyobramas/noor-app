@@ -24,14 +24,14 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   {
     number: "01",
-    tag: "Presisi Waktu, Widget & Update",
-    title: "Dashboard 6 Fase, Ramadhan Hub & Update Otomatis",
+    tag: "Jadwal Sholat, Widget & Ramadhan",
+    title: "Dashboard 6 Fase Waktu & Ramadhan Hub",
     description:
-      "Jadwal sholat resmi Metode Kemenag RI dengan alarm presisi perangkat, Ramadhan Hub terintegrasi di Beranda, tata letak responsif ponsel maupun tablet, serta manajemen pembaruan resmi Google Play.",
+      "Jadwal sholat resmi Metode Kemenag RI dengan alarm adzan tepat waktu, Ramadhan Hub langsung di Beranda, tampilan nyaman di ponsel maupun tablet, serta pembaruan aplikasi yang praktis.",
     highlights: [
-      "Tata letak responsif ponsel & tablet + Widget 4×2 & 2×2 berpratinjau",
+      "Nyaman di ponsel maupun tablet, dilengkapi Widget layar utama 4×2 & 2×2",
       "Kartu Ramadhan Hub (Khatam, Sahur, Qadha & Fidyah) langsung di Beranda",
-      "Pembaruan aplikasi otomatis Google Play (pilih Update di Background atau Play Store)",
+      "Pembaruan praktis: unduh di latar belakang sambil tetap memakai Noor atau lewat Google Play",
     ],
     image: "/assets/ss_home.jpg",
     alt: "Dashboard utama aplikasi Noor dengan jadwal sholat 6 fase, Ramadhan Hub, dan menu utama terbaru",
@@ -52,27 +52,27 @@ const CHAPTERS: Chapter[] = [
   },
   {
     number: "03",
-    tag: "Peta Satelit & Geodesik Ka'bah",
-    title: "Kiblat Satelit Zoom 18 & Rute Geodesik Ka'bah",
+    tag: "Peta Satelit & Arah Ka'bah",
+    title: "Kiblat Peta Satelit & Rute Menuju Ka'bah",
     description:
-      "Arah Kiblat dirancang ulang dengan dua mode peta interaktif: citra satelit resolusi tinggi yang hanya menampilkan nama jalan (zoom default terdekat 18) serta peta rute bumi nyata dengan garis emas Great-Circle dan kompas mini real-time.",
+      "Temukan arah Kiblat lebih jelas lewat tampilan satelit asli lengkap dengan nama jalan di sekitar Anda, atau lihat garis arah langsung dari lokasi Anda menuju Ka'bah di Makkah beserta kompas mini yang selalu aktif.",
     highlights: [
-      "Peta satelit asli (nama jalan saja) default zoom terdekat 18 + sinar Kiblat live",
-      "Tab Rute Ka'bah dengan garis emas Great-Circle & kompas mini real-time",
-      "Otomatis beralih ke Mode Radar / Grid Geodesik saat offline + kalibrasi Rashdul Qiblat",
+      "Tampilan satelit asli yang jernih dengan nama jalan sekitar & sinar penunjuk Kiblat",
+      "Mode Rute Ka'bah menampilkan jalur langsung ke Makkah lengkap dengan kompas mini",
+      "Tetap berfungsi saat tanpa internet (mode radar) lengkap dengan kalibrasi matahari",
     ],
     image: "/assets/ss_qibla.jpg",
-    alt: "Halaman Arah Kiblat mode Satelit zoom 18 dengan kompas emas presisi di aplikasi Noor",
+    alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor",
     tabs: [
       {
-        label: "Satelit Zoom 18",
+        label: "Satelit",
         image: "/assets/ss_qibla.jpg",
-        alt: "Halaman Arah Kiblat mode Satelit zoom 18 dengan kompas emas presisi di aplikasi Noor",
+        alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor",
       },
       {
         label: "Rute Ka'bah",
         image: "/assets/ss_qibla_route.jpg",
-        alt: "Halaman Arah Kiblat mode Rute Ka'bah dengan garis emas Great-Circle dan kompas mini real-time",
+        alt: "Halaman Arah Kiblat mode Rute Ka'bah menuju Makkah dengan kompas mini aktif",
       },
     ],
   },
@@ -85,7 +85,7 @@ const CHAPTERS: Chapter[] = [
     highlights: [
       "12 Panduan Sholat Sunnah lengkap (niat, tata cara, dalil & dzikir interaktif)",
       "Wirid Ba'da Sholat & Doa Lengkap ala jamaah masjid yang bisa diperluas",
-      "9 Kitab Hadits Mu'tabar, Maulid, Yasin-Tahlil & NISA AI dengan guardrail ketat",
+      "9 Kitab Hadits Mu'tabar, Maulid, Yasin-Tahlil & NISA AI khusus topik Islami",
     ],
     image: "/assets/ss_sholat_sunnah.jpg",
     alt: "Daftar 12 panduan Sholat Sunnah lengkap di aplikasi Noor",

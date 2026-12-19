@@ -257,7 +257,7 @@ export function HeroSection() {
                   <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
                     <img
                       src={assetPath("/assets/ss_qibla.jpg")}
-                      alt="Halaman Arah Kiblat satelit zoom terdekat dengan kompas emas presisi di aplikasi Noor"
+                      alt="Halaman Arah Kiblat peta satelit dengan kompas emas presisi di aplikasi Noor"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
@@ -302,10 +302,10 @@ export function HeroSection() {
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-[#F7F4EC]">
-                      100% Offline-First
+                      Bisa Tanpa Internet
                     </div>
                     <div className="text-[11px] text-[#F7F4EC]/70">
-                      Mushaf, Kiblat Satelit &amp; Hisab
+                      Mushaf, Kiblat &amp; Jadwal Sholat
                     </div>
                   </div>
                 </motion.div>
@@ -326,7 +326,7 @@ export function HeroSection() {
                       Dashboard 6 Fase &amp; Tablet
                     </div>
                     <div className="text-[11px] text-[#F7F4EC]/70">
-                      Adaptif Ponsel, Tablet &amp; Widget
+                      Nyaman di Ponsel, Tablet &amp; Widget
                     </div>
                   </div>
                 </motion.div>

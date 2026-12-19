@@ -18,12 +18,12 @@ const PILLARS = [
   },
   {
     code: "03",
-    title: "Offline-First Tanpa Akun & Iklan",
-    body: "Seluruh penanda baca, catatan Ramadhan, dan preferensi disimpan lokal di perangkat. Tampilan responsif ponsel maupun tablet dengan pembaruan latar belakang Google Play tanpa mengganggu ibadah.",
+    title: "Nyaman Tanpa Akun & Iklan",
+    body: "Seluruh penanda baca, catatan Ramadhan, dan pengaturan tersimpan rapi di perangkat Anda. Nyaman dipakai di ponsel maupun tablet, dengan pembaruan aplikasi yang tidak mengganggu ibadah.",
   },
   {
     code: "04",
-    title: "NISA AI dengan Guardrail Ketat",
+    title: "NISA AI Khusus Topik Islami",
     body: "Asisten tanya-jawab edukatif khusus topik keislaman disertai rujukan sopan dan pengingat untuk selalu merujuk kepada ulama/ustadz.",
   },
 ];

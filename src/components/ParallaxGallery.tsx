@@ -22,8 +22,8 @@ const ROW_TOP = [
   },
   {
     src: "/assets/ss_qibla_route.jpg",
-    title: "Rute Geodesik Ka'bah",
-    subtitle: "Garis emas Great-Circle & kompas mini real-time",
+    title: "Rute Menuju Ka'bah",
+    subtitle: "Garis arah langsung ke Makkah & kompas mini aktif",
   },
 ];
 
@@ -35,8 +35,8 @@ const ROW_BOTTOM = [
   },
   {
     src: "/assets/ss_qibla.jpg",
-    title: "Kiblat Satelit Zoom 18",
-    subtitle: "Citra satelit asli, nama jalan & kompas presisi",
+    title: "Kiblat Peta Satelit",
+    subtitle: "Tampilan satelit asli, nama jalan & kompas presisi",
   },
   {
     src: "/assets/ss_quran_mushaf.jpg",
@@ -46,7 +46,7 @@ const ROW_BOTTOM = [
   {
     src: "/assets/ss_home.jpg",
     title: "Beranda 6 Fase & Ramadhan Hub",
-    subtitle: "Dashboard responsif ponsel & tablet",
+    subtitle: "Tampilan nyaman di ponsel maupun tablet",
   },
 ];
 
