@@ -12,18 +12,18 @@ const ROW_TOP = [
   },
   {
     src: "/assets/ss_matsurat.jpg",
-    title: "Al-Ma'tsurat Qubro & Sughro",
-    subtitle: "Dzikir pagi & petang lengkap",
+    title: "Al-Ma'tsurat & Ba'da Sholat",
+    subtitle: "Pagi, Petang & Doa Ba'da Sholat Lengkap",
   },
   {
-    src: "/assets/ss_tasbih.jpg",
-    title: "Tasbih Digital",
-    subtitle: "Fokus dzikir harian bebas iklan",
+    src: "/assets/ss_sholat_sunnah.jpg",
+    title: "12 Panduan Sholat Sunnah",
+    subtitle: "Niat, tata cara, dalil & dzikir interaktif",
   },
   {
-    src: "/assets/ss_yasin.jpg",
-    title: "Yasin & Tahlil",
-    subtitle: "Skrip jelas dengan terjemahan terstruktur",
+    src: "/assets/ss_qibla_route.jpg",
+    title: "Rute Geodesik Ka'bah",
+    subtitle: "Garis emas Great-Circle & kompas mini real-time",
   },
 ];
 
@@ -35,8 +35,8 @@ const ROW_BOTTOM = [
   },
   {
     src: "/assets/ss_qibla.jpg",
-    title: "Kompas Kiblat Offline",
-    subtitle: "Koordinat presisi menuju Ka'bah",
+    title: "Kiblat Satelit Zoom 18",
+    subtitle: "Citra satelit asli, nama jalan & kompas presisi",
   },
   {
     src: "/assets/ss_quran_mushaf.jpg",
@@ -45,8 +45,8 @@ const ROW_BOTTOM = [
   },
   {
     src: "/assets/ss_home.jpg",
-    title: "Beranda 6 Fase Langit",
-    subtitle: "Atmosfer dinamis dari Subuh ke Tahajud",
+    title: "Beranda 6 Fase & Ramadhan Hub",
+    subtitle: "Dashboard responsif ponsel & tablet",
   },
 ];
 

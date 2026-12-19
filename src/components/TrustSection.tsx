@@ -19,7 +19,7 @@ const PILLARS = [
   {
     code: "03",
     title: "Offline-First Tanpa Akun & Iklan",
-    body: "Seluruh penanda baca, catatan Ramadhan, dan preferensi disimpan lokal di perangkat — cepat, tenang, dan bebas gangguan.",
+    body: "Seluruh penanda baca, catatan Ramadhan, dan preferensi disimpan lokal di perangkat. Tampilan responsif ponsel maupun tablet dengan pembaruan latar belakang Google Play tanpa mengganggu ibadah.",
   },
   {
     code: "04",
@@ -132,16 +132,22 @@ export function TrustSection() {
             <span className="italic text-[#DFC07A]">Langkah Ibadah</span> Anda.
           </h2>
           <p className="mt-3.5 max-w-2xl text-sm sm:text-base text-[#F7F4EC]/78 leading-relaxed">
-            Mushaf Al-Qur&apos;an LPMQ Kemenag RI, jadwal sholat 6 fase langit,
-            kompas kiblat offline, 9 kitab hadits, dan Ramadhan Hub — dirancang
-            untuk ketenangan dan presisi.
+            Mushaf Al-Qur&apos;an LPMQ Kemenag RI, dashboard 6 fase langit,
+            Kiblat Satelit &amp; Rute Ka&apos;bah, 12 panduan Sholat Sunnah, 9
+            kitab hadits, dan Ramadhan Hub — dirancang untuk ketenangan dan
+            presisi.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">
-            <span className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#DFC07A] to-[#C59B40] px-7 py-3.5 text-sm font-semibold text-[#081C15] shadow-[inset_0_1px_0_rgba(255,248,225,0.6),0_16px_35px_-10px_rgba(197,155,64,0.6)]">
+            <a
+              href="https://play.google.com/store/apps/details?id=com.noor.muslim.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-[#DFC07A] to-[#C59B40] px-7 py-3.5 text-sm font-semibold text-[#081C15] shadow-[inset_0_1px_0_rgba(255,248,225,0.6),0_16px_35px_-10px_rgba(197,155,64,0.6)] hover:brightness-105 transition-all"
+            >
               <Smartphone className="w-4 h-4" />
-              Segera Hadir di Google Play
-            </span>
+              Early Access di Google Play
+            </a>
             <a
               href="#"
               className="inline-flex items-center gap-2 rounded-full border border-[#DFC07A]/40 bg-[#0A221A]/80 backdrop-blur-md px-6 py-3.5 text-sm font-medium text-[#F7F4EC] hover:border-[#DFC07A] transition-colors"

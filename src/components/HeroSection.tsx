@@ -136,9 +136,12 @@ export function HeroSection() {
                 className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#F7F4EC]/80"
               >
                 Mushaf Al-Qur&apos;an resmi LPMQ Kemenag RI (6.236 ayat) 100%
-                offline, jadwal sholat &amp; imsakiyah presisi dengan langit 6
-                fase waktu, 9 kitab hadits Kutubut Tis&apos;ah, serta asisten
-                edukatif NISA AI — tanpa akun, tanpa iklan.
+                offline, dashboard 6 fase langit &amp; Ramadhan Hub,{" "}
+                <strong className="font-semibold text-[#DFC07A]">
+                  Kiblat Satelit &amp; Rute Ka&apos;bah
+                </strong>
+                , 12 panduan Sholat Sunnah, 9 kitab hadits Kutubut Tis&apos;ah,
+                serta asisten edukatif NISA AI — tanpa akun, tanpa iklan.
               </motion.p>
 
               <motion.div
@@ -254,7 +257,7 @@ export function HeroSection() {
                   <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
                     <img
                       src={assetPath("/assets/ss_qibla.jpg")}
-                      alt="Kompas Kiblat offline aplikasi Noor"
+                      alt="Halaman Arah Kiblat satelit zoom terdekat dengan kompas emas presisi di aplikasi Noor"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
@@ -302,7 +305,7 @@ export function HeroSection() {
                       100% Offline-First
                     </div>
                     <div className="text-[11px] text-[#F7F4EC]/70">
-                      Mushaf, Kiblat &amp; Hisab Lokal
+                      Mushaf, Kiblat Satelit &amp; Hisab
                     </div>
                   </div>
                 </motion.div>
@@ -320,10 +323,10 @@ export function HeroSection() {
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-[#F7F4EC]">
-                      Widget 6 Fase Langit
+                      Dashboard 6 Fase &amp; Tablet
                     </div>
                     <div className="text-[11px] text-[#F7F4EC]/70">
-                      Subuh hingga Tahajud Real-Time
+                      Adaptif Ponsel, Tablet &amp; Widget
                     </div>
                   </div>
                 </motion.div>

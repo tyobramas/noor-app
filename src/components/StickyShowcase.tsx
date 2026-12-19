@@ -4,6 +4,12 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { assetPath } from "@/lib/asset";
 
+interface ChapterTab {
+  label: string;
+  image: string;
+  alt: string;
+}
+
 interface Chapter {
   number: string;
   tag: string;
@@ -12,22 +18,23 @@ interface Chapter {
   highlights: string[];
   image: string;
   alt: string;
+  tabs?: ChapterTab[];
 }
 
 const CHAPTERS: Chapter[] = [
   {
     number: "01",
-    tag: "Presisi Waktu & Widget",
-    title: "Dashboard 6 Fase Waktu & Adzan Tepat Waktu",
+    tag: "Presisi Waktu, Widget & Update",
+    title: "Dashboard 6 Fase, Ramadhan Hub & Update Otomatis",
     description:
-      "Jadwal sholat resmi Metode Kemenag RI terhubung langsung dengan alarm presisi perangkat, pengingat Imsak & Sahur di mode Ramadhan, serta pemutar murottal latar belakang di notifikasi.",
+      "Jadwal sholat resmi Metode Kemenag RI dengan alarm presisi perangkat, Ramadhan Hub terintegrasi di Beranda, tata letak responsif ponsel maupun tablet, serta manajemen pembaruan resmi Google Play.",
     highlights: [
-      "Hisab lokal otomatis saat offline",
-      "Alarm Sahur & Peringatan Imsak native Android",
-      "Widget 4×2 Timeline & 2×2 Solar Arc",
+      "Tata letak responsif ponsel & tablet + Widget 4×2 & 2×2 berpratinjau",
+      "Kartu Ramadhan Hub (Khatam, Sahur, Qadha & Fidyah) langsung di Beranda",
+      "Pembaruan aplikasi otomatis Google Play (pilih Update di Background atau Play Store)",
     ],
     image: "/assets/ss_home.jpg",
-    alt: "Dashboard utama aplikasi Noor dengan jadwal sholat dan kartu menu",
+    alt: "Dashboard utama aplikasi Noor dengan jadwal sholat 6 fase, Ramadhan Hub, dan menu utama terbaru",
   },
   {
     number: "02",
@@ -45,37 +52,62 @@ const CHAPTERS: Chapter[] = [
   },
   {
     number: "03",
-    tag: "Kompas & Dzikir Harian",
-    title: "Kiblat Offline, Al-Ma'tsurat & Tasbih Tenang",
+    tag: "Peta Satelit & Geodesik Ka'bah",
+    title: "Kiblat Satelit Zoom 18 & Rute Geodesik Ka'bah",
     description:
-      "Arah Kiblat dihitung memakai koordinat tersimpan terakhir bersama sensor magnetometer perangkat sehingga tetap bekerja tanpa internet. Lengkap dengan dzikir Al-Ma'tsurat Pagi-Petang Qubro/Sughro dan Tasbih digital.",
+      "Arah Kiblat dirancang ulang dengan dua mode peta interaktif: citra satelit resolusi tinggi yang hanya menampilkan nama jalan (zoom default terdekat 18) serta peta rute bumi nyata dengan garis emas Great-Circle dan kompas mini real-time.",
     highlights: [
-      "Deteksi presisi sudut Ka'bah tanpa internet",
-      "Al-Ma'tsurat Pagi & Petang beserta keutamaannya",
-      "Tasbih digital dengan umpan balik haptik lembut",
+      "Peta satelit asli (nama jalan saja) default zoom terdekat 18 + sinar Kiblat live",
+      "Tab Rute Ka'bah dengan garis emas Great-Circle & kompas mini real-time",
+      "Otomatis beralih ke Mode Radar / Grid Geodesik saat offline + kalibrasi Rashdul Qiblat",
     ],
     image: "/assets/ss_qibla.jpg",
-    alt: "Kompas Kiblat aplikasi Noor dengan indikator arah Ka'bah",
+    alt: "Halaman Arah Kiblat mode Satelit zoom 18 dengan kompas emas presisi di aplikasi Noor",
+    tabs: [
+      {
+        label: "Satelit Zoom 18",
+        image: "/assets/ss_qibla.jpg",
+        alt: "Halaman Arah Kiblat mode Satelit zoom 18 dengan kompas emas presisi di aplikasi Noor",
+      },
+      {
+        label: "Rute Ka'bah",
+        image: "/assets/ss_qibla_route.jpg",
+        alt: "Halaman Arah Kiblat mode Rute Ka'bah dengan garis emas Great-Circle dan kompas mini real-time",
+      },
+    ],
   },
   {
     number: "04",
-    tag: "Khazanah Kitab & Ramadhan Hub",
-    title: "9 Kitab Hadits, Maulid, Yasin & Kalkulator Syariah",
+    tag: "Sholat Sunnah, Doa & 9 Kitab Hadits",
+    title: "Sholat Sunnah, Doa Ba'da Sholat & 9 Kitab Hadits",
     description:
-      "Satu ruang ibadah lengkap berisi Kutubut Tis'ah (Bukhari hingga Ad-Darimi), Maulid & Mahalul Qiyam, Yasin & Tahlil, kalender Hijriyah dengan hisab lokal, hingga Ramadhan Hub untuk tracking puasa, Qadha, dan Fidyah.",
+      "Satu ruang ibadah lengkap berisi 12 panduan Sholat Sunnah terverifikasi, wirid & Doa Setelah Sholat ala jamaah masjid yang bisa diperluas, Kutubut Tis'ah (Bukhari hingga Ad-Darimi), Maulid, Yasin-Tahlil, hingga NISA AI.",
     highlights: [
-      "9 Kitab Hadits Mu'tabar + pencarian cepat",
-      "Ramadhan Hub: Puasa, Hutang Qadha, Fidyah & 10 Malam Terakhir",
-      "Asisten NISA AI dengan guardrail ketat topik Islami",
+      "12 Panduan Sholat Sunnah lengkap (niat, tata cara, dalil & dzikir interaktif)",
+      "Wirid Ba'da Sholat & Doa Lengkap ala jamaah masjid yang bisa diperluas",
+      "9 Kitab Hadits Mu'tabar, Maulid, Yasin-Tahlil & NISA AI dengan guardrail ketat",
     ],
-    image: "/assets/ss_maulid.jpg",
-    alt: "Tampilan bacaan Maulid & khazanah kitab di aplikasi Noor",
+    image: "/assets/ss_sholat_sunnah.jpg",
+    alt: "Daftar 12 panduan Sholat Sunnah lengkap di aplikasi Noor",
   },
 ];
 
 export function StickyShowcase() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [selectedSubTab, setSelectedSubTab] = useState<Record<string, number>>(
+    {}
+  );
+
   const activeChapter = CHAPTERS[activeIndex];
+  const activeTabIdx = selectedSubTab[activeChapter.number] ?? 0;
+  const displayedImage =
+    activeChapter.tabs?.[activeTabIdx]?.image ?? activeChapter.image;
+  const displayedAlt =
+    activeChapter.tabs?.[activeTabIdx]?.alt ?? activeChapter.alt;
+
+  function setChapterTab(chapterNumber: string, tabIdx: number) {
+    setSelectedSubTab((prev) => ({ ...prev, [chapterNumber]: tabIdx }));
+  }
 
   return (
     <section
@@ -97,6 +129,9 @@ export function StickyShowcase() {
         <div className="lg:col-span-7 flex flex-col gap-8 lg:gap-12 lg:pb-10">
           {CHAPTERS.map((chapter, index) => {
             const isActive = index === activeIndex;
+            const subIdx = selectedSubTab[chapter.number] ?? 0;
+            const mobileImage = chapter.tabs?.[subIdx]?.image ?? chapter.image;
+            const mobileAlt = chapter.tabs?.[subIdx]?.alt ?? chapter.alt;
 
             return (
               <motion.article
@@ -127,6 +162,32 @@ export function StickyShowcase() {
                   {chapter.description}
                 </p>
 
+                {chapter.tabs && (
+                  <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#C59B40]/35 bg-[#EFEAE0]/90 p-1">
+                    {chapter.tabs.map((tab, tIdx) => {
+                      const isTabActive = subIdx === tIdx;
+                      return (
+                        <button
+                          key={tab.label}
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setActiveIndex(index);
+                            setChapterTab(chapter.number, tIdx);
+                          }}
+                          className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                            isTabActive
+                              ? "bg-[#081C15] text-[#DFC07A] shadow-sm"
+                              : "text-[#515C56] hover:text-[#081C15]"
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <ul className="mt-4 space-y-2 border-t border-[#C59B40]/20 pt-4">
                   {chapter.highlights.map((item) => (
                     <li
@@ -144,8 +205,8 @@ export function StickyShowcase() {
                   <div className="w-[235px] rounded-[34px] border-[3px] border-[#C59B40]/55 bg-[#081C15] p-2 shadow-2xl">
                     <div className="overflow-hidden rounded-[26px] aspect-[9/19.5]">
                       <img
-                        src={assetPath(chapter.image)}
-                        alt={chapter.alt}
+                        src={assetPath(mobileImage)}
+                        alt={mobileAlt}
                         className="w-full h-full object-cover object-top"
                       />
                     </div>
@@ -174,9 +235,9 @@ export function StickyShowcase() {
               <div className="relative overflow-hidden rounded-[33px] bg-[#081C15] aspect-[9/19.5]">
                 <AnimatePresence mode="wait">
                   <motion.img
-                    key={activeChapter.image}
-                    src={assetPath(activeChapter.image)}
-                    alt={activeChapter.alt}
+                    key={displayedImage}
+                    src={assetPath(displayedImage)}
+                    alt={displayedAlt}
                     initial={{ opacity: 0, scale: 0.94, rotateY: -10 }}
                     animate={{ opacity: 1, scale: 1, rotateY: 0 }}
                     exit={{ opacity: 0, scale: 1.03, rotateY: 6 }}
@@ -193,7 +254,31 @@ export function StickyShowcase() {
             </div>
           </div>
 
-          <div className="mt-9 flex items-center gap-2">
+          {activeChapter.tabs && (
+            <div className="mt-7 inline-flex items-center gap-1.5 rounded-full border border-[#C59B40]/45 bg-[#081C15] p-1 shadow-lg">
+              {activeChapter.tabs.map((tab, tIdx) => {
+                const isTabActive = activeTabIdx === tIdx;
+                return (
+                  <button
+                    key={tab.label}
+                    type="button"
+                    onClick={() => setChapterTab(activeChapter.number, tIdx)}
+                    className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all ${
+                      isTabActive
+                        ? "bg-gradient-to-b from-[#DFC07A] to-[#C59B40] text-[#081C15]"
+                        : "text-[#F7F4EC]/75 hover:text-[#DFC07A]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <div
+            className={`${activeChapter.tabs ? "mt-4" : "mt-9"} flex items-center gap-2`}
+          >
             {CHAPTERS.map((chapter, idx) => (
               <button
                 key={chapter.number}

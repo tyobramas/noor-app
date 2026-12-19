@@ -29,7 +29,7 @@ const amiri = Amiri({
 export const metadata: Metadata = {
   title: "Noor — Al-Qur'an LPMQ, Ibadah & Jadwal Sholat Offline",
   description:
-    "Pendamping ibadah Muslim yang tenang, presisi, dan bebas iklan. Mushaf Al-Qur'an Kemenag RI 6.236 ayat 100% offline, 9 kitab hadits Kutubut Tis'ah, kompas kiblat, widget imsakiyah 6 fase waktu, dan asisten NISA AI.",
+    "Pendamping ibadah Muslim yang tenang, presisi, dan bebas iklan. Mushaf Al-Qur'an Kemenag RI 6.236 ayat 100% offline, Kiblat Satelit & Rute Ka'bah, 12 panduan Sholat Sunnah, Ramadhan Hub, 9 kitab hadits Kutubut Tis'ah, widget imsakiyah 6 fase waktu, dan asisten NISA AI.",
   icons: {
     icon: assetPath("/assets/favicon-c.png"),
   },
