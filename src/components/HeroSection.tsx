@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
@@ -11,8 +12,52 @@ import {
 import { ArrowDownRight, BookOpen, Sparkles, WifiOff } from "lucide-react";
 import { assetPath } from "@/lib/asset";
 
+const HERO_SLIDES = [
+  {
+    id: "kiswah",
+    label: "Mode Kiswah",
+    image: "/assets/ss_home_dark.jpg",
+    alt: "Beranda aplikasi Noor Qalam dalam Mode Gelap Kiswah",
+  },
+  {
+    id: "qibla-ar",
+    label: "Kiblat AR",
+    image: "/assets/ss_qibla_ar.jpg",
+    alt: "Halaman Kiblat AR dengan sajadah 3D dan aura emas-zamrud saat sejajar",
+  },
+  {
+    id: "qibla-sat",
+    label: "Satelit",
+    image: "/assets/ss_qibla.jpg",
+    alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi",
+  },
+  {
+    id: "asbabun-nuzul",
+    label: "Asbabun Nuzul",
+    image: "/assets/ss_asbabun_nuzul.jpg",
+    alt: "Tampilan Asbabun Nuzul resmi LPMQ Kemenag RI di Al-Qur'an Noor Qalam",
+  },
+  {
+    id: "beranda-terang",
+    label: "Mode Terang",
+    image: "/assets/ss_home.jpg",
+    alt: "Beranda aplikasi Noor Qalam dalam Mode Terang menampilkan jadwal sholat 6 fase",
+  },
+];
+
 export function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused || prefersReducedMotion) return;
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 4800);
+    return () => window.clearInterval(timer);
+  }, [isPaused, prefersReducedMotion]);
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -31,12 +76,9 @@ export function HeroSection() {
   // Content & multi-phone parallax velocities
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -52]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.2]);
-  const centerPhoneY = useTransform(scrollYProgress, [0, 1], [0, -85]);
-  const centerPhoneScale = useTransform(scrollYProgress, [0, 1], [1, 1.05]);
-  const backLeftY = useTransform(scrollYProgress, [0, 1], [0, -40]);
-  const backRightY = useTransform(scrollYProgress, [0, 1], [0, -30]);
-  const badgeLeftY = useTransform(scrollYProgress, [0, 1], [0, -100]);
-  const badgeRightY = useTransform(scrollYProgress, [0, 1], [0, -65]);
+  const stageY = useTransform(scrollYProgress, [0, 1], [0, -55]);
+  const badgeLeftY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const badgeRightY = useTransform(scrollYProgress, [0, 1], [0, -60]);
 
   // Interactive 3D mouse-tilt for the 3-phone stage
   const mouseX = useMotionValue(0);
@@ -60,6 +102,7 @@ export function HeroSection() {
   function handleStagePointerLeave() {
     mouseX.set(0);
     mouseY.set(0);
+    setIsPaused(false);
   }
 
   return (
@@ -205,20 +248,24 @@ export function HeroSection() {
               </motion.div>
             </motion.div>
 
-            {/* Interactive 3-Phone 3D Depth Stage */}
+            {/* Interactive 3-Phone 3D Depth Orbit Carousel */}
             <div
+              onPointerEnter={() => setIsPaused(true)}
               onPointerMove={handleStagePointerMove}
               onPointerLeave={handleStagePointerLeave}
-              className="lg:col-span-6 relative flex items-center justify-center py-4 sm:py-6"
+              onFocus={() => setIsPaused(true)}
+              onBlur={() => setIsPaused(false)}
+              className="lg:col-span-6 relative flex flex-col items-center justify-center py-4 sm:py-6"
               style={{ perspective: 1400 }}
             >
               <motion.div
                 style={{
+                  y: stageY,
                   rotateX: tiltRotateX,
                   rotateY: tiltRotateY,
                   transformStyle: "preserve-3d",
                 }}
-                className="relative flex items-center justify-center w-full max-w-[540px] h-[510px] sm:h-[580px]"
+                className="relative flex items-center justify-center w-full max-w-[560px] h-[520px] sm:h-[580px]"
               >
                 {/* Ambient Golden Floor Plinth Glow */}
                 <div
@@ -230,65 +277,97 @@ export function HeroSection() {
                   className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[380px] h-[380px] rounded-full bg-[#C59B40]/14 blur-3xl"
                 />
 
-                {/* Back-Left Recessed Phone (Mode Mushaf) */}
-                <motion.div
-                  style={{ y: backLeftY }}
-                  initial={{ opacity: 0, x: -30 }}
-                  animate={{ opacity: 0.92, x: 0 }}
-                  transition={{ duration: 0.9, delay: 0.2 }}
-                  className="hidden sm:block absolute left-4 lg:left-2 top-10 -translate-x-6 -rotate-6 scale-[0.78] z-10 rounded-[36px] border-[2.5px] border-[#C59B40]/45 bg-[#04110C] p-2 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.85)] will-change-transform"
-                >
-                  <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
-                    <img
-                      src={assetPath("/assets/ss_quran_mushaf.jpg")}
-                      alt="Mode Mushaf Al-Qur'an LPMQ di aplikasi Noor Qalam"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                </motion.div>
+                {/* Orbital Phone Slides (smooth shrink / grow / depth fade) */}
+                {HERO_SLIDES.map((slide, idx) => {
+                  const half = Math.floor(HERO_SLIDES.length / 2);
+                  let offset = idx - activeIndex;
+                  if (offset > half) offset -= HERO_SLIDES.length;
+                  if (offset < -half) offset += HERO_SLIDES.length;
 
-                {/* Back-Right Recessed Phone (Kompas Kiblat) */}
-                <motion.div
-                  style={{ y: backRightY }}
-                  initial={{ opacity: 0, x: 30 }}
-                  animate={{ opacity: 0.92, x: 0 }}
-                  transition={{ duration: 0.9, delay: 0.25 }}
-                  className="hidden sm:block absolute right-4 lg:right-2 top-12 translate-x-6 rotate-6 scale-[0.78] z-10 rounded-[36px] border-[2.5px] border-[#C59B40]/45 bg-[#04110C] p-2 shadow-[0_32px_70px_-15px_rgba(0,0,0,0.85)] will-change-transform"
-                >
-                  <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
-                    <img
-                      src={assetPath("/assets/ss_qibla.jpg")}
-                      alt="Halaman Arah Kiblat peta satelit dengan kompas emas presisi di aplikasi Noor Qalam"
-                      className="h-full w-full object-cover object-top"
-                    />
-                  </div>
-                </motion.div>
+                  const isCenter = offset === 0;
+                  const isLeft = offset === -1;
+                  const isRight = offset === 1;
+                  const isVisibleSide = isLeft || isRight;
 
-                {/* Center-Front Flagship Phone (Beranda) */}
-                <motion.div
-                  style={{ y: centerPhoneY, scale: centerPhoneScale }}
-                  initial={{ opacity: 0, y: 36 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{
-                    duration: 0.95,
-                    delay: 0.12,
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                  className="relative z-20 w-[252px] sm:w-[276px] rounded-[42px] border-[3px] border-[#DFC07A]/70 bg-gradient-to-b from-[#173A2C] via-[#04110C] to-[#04110C] p-2.5 [box-shadow:inset_0_1px_0_rgba(255,240,200,0.55),0_45px_100px_-15px_rgba(0,0,0,0.9)] will-change-transform"
-                >
-                  <div className="relative overflow-hidden rounded-[32px] bg-[#081C15] aspect-[9/19.5]">
-                    <img
-                      src={assetPath("/assets/ss_home.jpg")}
-                      alt="Beranda aplikasi Noor Qalam menampilkan jadwal sholat 6 fase dan menu utama"
-                      className="h-full w-full object-cover object-top"
-                    />
-                    {/* Top glass sheen highlight */}
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.12]"
-                    />
-                  </div>
-                </motion.div>
+                  const targetX = isCenter
+                    ? 0
+                    : isLeft
+                      ? -148
+                      : isRight
+                        ? 148
+                        : offset < 0
+                          ? -42
+                          : 42;
+                  const targetY = isCenter
+                    ? 0
+                    : isLeft
+                      ? 18
+                      : isRight
+                        ? 22
+                        : 38;
+                  const targetScale = isCenter
+                    ? 1
+                    : isVisibleSide
+                      ? 0.78
+                      : 0.64;
+                  const targetRotate = isCenter
+                    ? 0
+                    : isLeft
+                      ? -6
+                      : isRight
+                        ? 6
+                        : 0;
+                  const targetOpacity = isCenter
+                    ? 1
+                    : isVisibleSide
+                      ? 0.88
+                      : 0;
+                  const zIndex = isCenter ? 20 : isVisibleSide ? 10 : 1;
+
+                  return (
+                    <motion.button
+                      key={slide.id}
+                      type="button"
+                      aria-label={`Tampilkan layar ${slide.label}`}
+                      aria-pressed={isCenter}
+                      tabIndex={isCenter || isVisibleSide ? 0 : -1}
+                      onClick={() => setActiveIndex(idx)}
+                      initial={false}
+                      animate={{
+                        x: targetX,
+                        y: targetY,
+                        scale: targetScale,
+                        rotate: targetRotate,
+                        opacity: targetOpacity,
+                      }}
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.85, ease: [0.22, 1, 0.36, 1] }
+                      }
+                      style={{ zIndex }}
+                      className={`absolute rounded-[40px] p-2.5 text-left transition-colors will-change-transform focus:outline-none focus-visible:ring-2 focus-visible:ring-[#DFC07A] ${
+                        isCenter
+                          ? "block w-[252px] sm:w-[274px] border-[3px] border-[#DFC07A]/75 bg-gradient-to-b from-[#173A2C] via-[#04110C] to-[#04110C] [box-shadow:inset_0_1px_0_rgba(255,240,200,0.55),0_45px_100px_-15px_rgba(0,0,0,0.92)] cursor-default"
+                          : isVisibleSide
+                            ? "hidden sm:block w-[262px] border-[2.5px] border-[#C59B40]/45 bg-[#04110C] shadow-[0_32px_70px_-15px_rgba(0,0,0,0.85)] hover:border-[#DFC07A]/75 cursor-pointer"
+                            : "hidden sm:block w-[262px] border-[2px] border-[#C59B40]/20 bg-[#04110C] pointer-events-none"
+                      }`}
+                    >
+                      <div className="relative overflow-hidden rounded-[31px] bg-[#081C15] aspect-[9/19.5]">
+                        <img
+                          src={assetPath(slide.image)}
+                          alt={slide.alt}
+                          className="h-full w-full object-cover object-top"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-white/[0.12]"
+                        />
+                      </div>
+                    </motion.button>
+                  );
+                })}
 
                 {/* 3D Glass Floating Chip 1 — Clear of center phone UI */}
                 <motion.div
@@ -296,7 +375,7 @@ export function HeroSection() {
                   initial={{ opacity: 0, x: -24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.9, delay: 0.38 }}
-                  className="hidden sm:flex items-center gap-3 absolute left-0 bottom-5 z-30 rounded-2xl border border-[#DFC07A]/40 bg-[#071912]/90 backdrop-blur-2xl px-4 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.35),0_24px_45px_-12px_rgba(0,0,0,0.8)]"
+                  className="pointer-events-none hidden sm:flex items-center gap-3 absolute left-0 bottom-5 z-30 rounded-2xl border border-[#DFC07A]/40 bg-[#071912]/90 backdrop-blur-2xl px-4 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.35),0_24px_45px_-12px_rgba(0,0,0,0.8)]"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#C59B40]/20 text-[#DFC07A]">
                     <WifiOff className="w-4 h-4" />
@@ -317,14 +396,14 @@ export function HeroSection() {
                   initial={{ opacity: 0, x: 24 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.9, delay: 0.45 }}
-                  className="hidden sm:flex items-center gap-3 absolute -right-1 top-2 z-30 rounded-2xl border border-[#DFC07A]/40 bg-[#071912]/90 backdrop-blur-2xl px-4 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.35),0_24px_45px_-12px_rgba(0,0,0,0.8)]"
+                  className="pointer-events-none hidden sm:flex items-center gap-3 absolute -right-1 top-2 z-30 rounded-2xl border border-[#DFC07A]/40 bg-[#071912]/90 backdrop-blur-2xl px-4 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.35),0_24px_45px_-12px_rgba(0,0,0,0.8)]"
                 >
                   <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#C59B40]/20 text-[#DFC07A]">
                     <Sparkles className="w-4 h-4" />
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-[#F7F4EC]">
-                      Dashboard 6 Fase &amp; Tablet
+                      Mode Kiswah &amp; Kiblat AR
                     </div>
                     <div className="text-[11px] text-[#F7F4EC]/70">
                       Nyaman di Ponsel, Tablet &amp; Widget
@@ -332,6 +411,41 @@ export function HeroSection() {
                   </div>
                 </motion.div>
               </motion.div>
+
+              {/* Compact Orbital Indicator Pills */}
+              <div
+                aria-label="Pilih pratinjau layar utama"
+                className="relative z-30 mt-3 flex flex-wrap items-center justify-center gap-1.5 rounded-full border border-[#DFC07A]/25 bg-[#071912]/78 backdrop-blur-md p-1"
+              >
+                {HERO_SLIDES.map((slide, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={slide.id}
+                      type="button"
+                      onClick={() => setActiveIndex(idx)}
+                      className={`relative rounded-full px-3 py-1 text-[11px] font-medium transition-colors ${
+                        isActive
+                          ? "text-[#081C15]"
+                          : "text-[#F7F4EC]/72 hover:text-[#DFC07A]"
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="hero-orbit-active-pill"
+                          transition={{
+                            type: "spring",
+                            stiffness: 340,
+                            damping: 30,
+                          }}
+                          className="absolute inset-0 rounded-full bg-gradient-to-b from-[#DFC07A] to-[#C59B40]"
+                        />
+                      )}
+                      <span className="relative z-10">{slide.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
         </div>

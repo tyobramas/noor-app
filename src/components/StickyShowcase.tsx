@@ -33,8 +33,20 @@ const CHAPTERS: Chapter[] = [
       "Kartu Ramadhan Hub (Khatam, Sahur, Qadha & Fidyah) langsung di Beranda",
       "Pembaruan praktis: unduh di latar belakang sambil tetap memakai Noor Qalam atau lewat Google Play",
     ],
-    image: "/assets/ss_home.jpg",
-    alt: "Dashboard utama aplikasi Noor Qalam dengan jadwal sholat 6 fase, Ramadhan Hub, dan menu utama terbaru",
+    image: "/assets/ss_home_dark.jpg",
+    alt: "Dashboard utama aplikasi Noor Qalam dalam Mode Gelap Kiswah dengan jadwal sholat 5 waktu dan Ramadhan Hub",
+    tabs: [
+      {
+        label: "Mode Kiswah",
+        image: "/assets/ss_home_dark.jpg",
+        alt: "Dashboard utama aplikasi Noor Qalam dalam Mode Gelap Kiswah",
+      },
+      {
+        label: "Mode Terang",
+        image: "/assets/ss_home.jpg",
+        alt: "Dashboard utama aplikasi Noor Qalam dalam Mode Terang",
+      },
+    ],
   },
   {
     number: "02",
@@ -47,23 +59,40 @@ const CHAPTERS: Chapter[] = [
       "Mode Mushaf dengan pembatas Juz & nomor ayat tegas",
       "Penanda terakhir baca & target khatam harian fleksibel",
     ],
-    image: "/assets/ss_quran_mushaf.jpg",
-    alt: "Tampilan Mode Mushaf Al-Qur'an di aplikasi Noor Qalam",
+    image: "/assets/ss_asbabun_nuzul.jpg",
+    alt: "Catatan Asbabun Nuzul resmi LPMQ Kemenag RI pada aplikasi Noor Qalam",
+    tabs: [
+      {
+        label: "Asbabun Nuzul",
+        image: "/assets/ss_asbabun_nuzul.jpg",
+        alt: "Catatan Asbabun Nuzul resmi LPMQ Kemenag RI pada aplikasi Noor Qalam",
+      },
+      {
+        label: "Mode Mushaf",
+        image: "/assets/ss_quran_mushaf.jpg",
+        alt: "Tampilan Mode Mushaf Al-Qur'an di aplikasi Noor Qalam",
+      },
+    ],
   },
   {
     number: "03",
     tag: "Satelit, Rute Ka'bah & Mode AR",
-    title: "Kiblat 3 Mode: Satelit, Rute Ka'bah & AR Kamera",
+    title: "Kiblat 3 Mode: AR, Satelit & Rute Ka'bah",
     description:
-      "Temukan arah Kiblat paling nyaman sesuai kondisi Anda: tampilan satelit asli dengan nama jalan sekitar, garis arah menuju Ka'bah lengkap dengan kompas mini aktif, atau Mode AR dengan sajadah 3D yang ikut menunjuk arah kiblat dan mengunci di lantai.",
+      "Temukan arah Kiblat paling nyaman sesuai kondisi Anda: Mode AR dengan sajadah 3D yang ikut menunjuk arah kiblat dan mengunci di lantai, tampilan satelit asli dengan nama jalan sekitar, atau garis arah menuju Ka'bah lengkap dengan kompas mini aktif.",
     highlights: [
       "Mode AR kamera menampilkan sajadah 3D yang berputar mengikuti arah kiblat & berpendar lembut saat sejajar",
       "Tampilan satelit asli & Rute Ka'bah lengkap dengan kompas mini yang selalu aktif",
       "Tetap berfungsi tanpa internet (mode radar) lengkap dengan kalibrasi matahari",
     ],
-    image: "/assets/ss_qibla.jpg",
-    alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor Qalam",
+    image: "/assets/ss_qibla_ar.jpg",
+    alt: "Halaman Arah Kiblat mode AR Kamera dengan sajadah 3D berpendar saat sejajar di aplikasi Noor Qalam",
     tabs: [
+      {
+        label: "AR Kamera",
+        image: "/assets/ss_qibla_ar.jpg",
+        alt: "Halaman Arah Kiblat mode AR Kamera dengan sajadah 3D berpendar saat sejajar",
+      },
       {
         label: "Satelit",
         image: "/assets/ss_qibla.jpg",
@@ -78,8 +107,8 @@ const CHAPTERS: Chapter[] = [
   },
   {
     number: "04",
-    tag: "Sholat Sunnah, Doa & 9 Kitab Hadits",
-    title: "Sholat Sunnah, 316 Doa & 9 Kitab Hadits",
+    tag: "Sholat Sunnah, Doa & NISA AI",
+    title: "Sholat Sunnah, 316 Doa & NISA AI",
     description:
       "Satu ruang ibadah lengkap berisi 12 panduan Sholat Sunnah, Panduan Sholat Bergambar, 316 doa dalam 10 kategori rapi termasuk Doa Ba'da Sholat ala jamaah masjid, Yasin & Tahlil, Kutubut Tis'ah, hingga NISA AI.",
     highlights: [
@@ -87,8 +116,25 @@ const CHAPTERS: Chapter[] = [
       "316 Doa & Dzikir dalam 10 kategori rapi serta Doa Ba'da Sholat lengkap yang bisa diperluas",
       "9 Kitab Hadits Mu'tabar, Yasin & Tahlil, serta NISA AI khusus topik Islami",
     ],
-    image: "/assets/ss_sholat_sunnah.jpg",
-    alt: "Daftar 12 panduan Sholat Sunnah lengkap di aplikasi Noor Qalam",
+    image: "/assets/ss_doa_categories.jpg",
+    alt: "Halaman 10 Kategori Doa & Wirid Pilihan (316 Doa) di aplikasi Noor Qalam",
+    tabs: [
+      {
+        label: "Kategori Doa",
+        image: "/assets/ss_doa_categories.jpg",
+        alt: "Halaman 10 Kategori Doa & Wirid Pilihan (316 Doa) di aplikasi Noor Qalam",
+      },
+      {
+        label: "Sholat Sunnah",
+        image: "/assets/ss_sholat_sunnah.jpg",
+        alt: "Daftar 12 panduan Sholat Sunnah lengkap di aplikasi Noor Qalam",
+      },
+      {
+        label: "NISA AI",
+        image: "/assets/ss_nisa_ai.jpg",
+        alt: "Asisten Islami NISA AI pada aplikasi Noor Qalam dalam Mode Gelap Kiswah",
+      },
+    ],
   },
 ];
 

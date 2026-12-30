@@ -6,47 +6,47 @@ import { assetPath } from "@/lib/asset";
 
 const ROW_TOP = [
   {
-    src: "/assets/ss_quran_list.jpg",
-    title: "Daftar 114 Surah",
-    subtitle: "Pencarian cepat & progres terakhir baca",
+    src: "/assets/ss_home_dark.jpg",
+    title: "Beranda Mode Gelap Kiswah",
+    subtitle: "Tampilan malam teduh & 5 fase waktu",
   },
   {
-    src: "/assets/ss_matsurat.jpg",
-    title: "Al-Ma'tsurat & Ba'da Sholat",
-    subtitle: "Pagi, Petang & Doa Ba'da Sholat Lengkap",
+    src: "/assets/ss_qibla_ar.jpg",
+    title: "Kiblat AR & Sajadah 3D",
+    subtitle: "Sajadah mengikuti kiblat & aura saat sejajar",
   },
   {
-    src: "/assets/ss_sholat_sunnah.jpg",
-    title: "12 Panduan Sholat Sunnah",
-    subtitle: "Niat, tata cara, dalil & dzikir interaktif",
+    src: "/assets/ss_asbabun_nuzul.jpg",
+    title: "Asbabun Nuzul Resmi LPMQ",
+    subtitle: "Sebab turunnya ayat lengkap dengan takhrij",
+  },
+  {
+    src: "/assets/ss_doa_categories.jpg",
+    title: "316 Doa dalam 10 Kategori",
+    subtitle: "Pencarian cepat & Mode Wirid",
+  },
+];
+
+const ROW_BOTTOM = [
+  {
+    src: "/assets/ss_nisa_ai.jpg",
+    title: "Asisten Islami NISA AI",
+    subtitle: "Tanya-jawab edukatif dengan rujukan Al-Qur'an & Hadits",
+  },
+  {
+    src: "/assets/ss_qibla.jpg",
+    title: "Kiblat Peta Satelit",
+    subtitle: "Tampilan satelit asli, nama jalan & kompas emas",
   },
   {
     src: "/assets/ss_qibla_route.jpg",
     title: "Rute Menuju Ka'bah",
     subtitle: "Garis arah langsung ke Makkah & kompas mini aktif",
   },
-];
-
-const ROW_BOTTOM = [
-  {
-    src: "/assets/ss_hijri.jpg",
-    title: "Kalender Hijriyah",
-    subtitle: "Koreksi hilal & pengingat puasa sunnah",
-  },
-  {
-    src: "/assets/ss_qibla.jpg",
-    title: "Kiblat Peta Satelit",
-    subtitle: "Tampilan satelit asli, nama jalan & kompas presisi",
-  },
-  {
-    src: "/assets/ss_quran_mushaf.jpg",
-    title: "Mode Mushaf LPMQ",
-    subtitle: "Anotasi Tajwid & sorotan bookmark emas",
-  },
   {
     src: "/assets/ss_home.jpg",
-    title: "Beranda 6 Fase & Ramadhan Hub",
-    subtitle: "Tampilan nyaman di ponsel maupun tablet",
+    title: "Beranda Mode Terang",
+    subtitle: "Jadwal sholat, Ramadhan Hub & menu utama",
   },
 ];
 
