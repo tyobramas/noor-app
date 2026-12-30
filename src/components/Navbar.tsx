@@ -56,7 +56,7 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
         transition={{ type: "spring", stiffness: 250, damping: 28 }}
         className={`pointer-events-auto relative w-full overflow-hidden transition-all duration-500 will-change-transform ${
           scrolled
-            ? "max-w-4xl rounded-full bg-[#071912]/88 backdrop-blur-2xl border border-[#DFC07A]/30 px-5 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.42),inset_0_-1.5px_0_rgba(0,0,0,0.65),0_28px_65px_-12px_rgba(0,0,0,0.72),0_12px_28px_-8px_rgba(8,28,21,0.58),0_0_0_1px_rgba(223,192,122,0.28)]"
+            ? "max-w-5xl rounded-full bg-[#071912]/88 backdrop-blur-2xl border border-[#DFC07A]/30 px-5 py-2.5 [box-shadow:inset_0_1px_0_rgba(255,236,188,0.42),inset_0_-1.5px_0_rgba(0,0,0,0.65),0_28px_65px_-12px_rgba(0,0,0,0.72),0_12px_28px_-8px_rgba(8,28,21,0.58),0_0_0_1px_rgba(223,192,122,0.28)]"
             : `max-w-7xl rounded-none px-2 sm:px-4 py-3.5 ${
                 isLightOnTop
                   ? "bg-transparent border-b border-white/10"
@@ -87,7 +87,7 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
             />
             <div className="flex flex-col leading-none">
               <span
-                className={`font-serif tracking-[0.16em] font-semibold transition-colors ${
+                className={`font-serif tracking-[0.16em] font-semibold whitespace-nowrap transition-colors ${
                   scrolled
                     ? "text-base text-[#F7F4EC]"
                     : isLightOnTop
@@ -98,7 +98,7 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
                 NOOR QALAM
               </span>
               <span
-                className={`text-[10px] tracking-[0.16em] uppercase transition-colors ${
+                className={`text-[10px] tracking-[0.16em] uppercase whitespace-nowrap transition-colors ${
                   scrolled || isLightOnTop
                     ? "text-[#DFC07A]/80"
                     : "text-[#515C56]"
@@ -109,7 +109,7 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
             </div>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-2 lg:gap-3">
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2 shrink-0">
             {NAV_ITEMS.map((item) => {
               const normalizedPath = pathname.replace(/\/$/, "") || "/";
               const isHashItem = item.href.includes("#");
@@ -123,7 +123,7 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
                   key={item.href}
                   href={item.href}
                   onClick={() => setActiveHash(hashPart)}
-                  className={`relative rounded-full px-3.5 py-1.5 text-[13px] font-medium tracking-wide transition-all ${
+                  className={`relative rounded-full px-3 py-1.5 text-[13px] font-medium tracking-wide whitespace-nowrap shrink-0 transition-all ${
                     isActive
                       ? scrolled || isLightOnTop
                         ? "bg-[#C59B40]/18 border border-[#DFC07A]/35 text-[#DFC07A] shadow-[inset_0_1px_0_rgba(255,240,200,0.3)]"
@@ -139,9 +139,9 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
             })}
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <span
-              className={`hidden sm:inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-medium tracking-wider border transition-colors ${
+              className={`hidden lg:inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-[11px] font-medium tracking-wider whitespace-nowrap shrink-0 border transition-colors ${
                 scrolled || isLightOnTop
                   ? "border-[#DFC07A]/35 bg-[#0D2C22]/80 text-[#DFC07A] shadow-[inset_0_1px_0_rgba(255,236,188,0.2)]"
                   : "border-[#C59B40]/35 bg-[#EFEAE0] text-[#0D2C22]"
