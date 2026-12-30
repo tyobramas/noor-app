@@ -1,6 +1,7 @@
 import { AtmosphereShowcase } from "@/components/AtmosphereShowcase";
 import { Footer } from "@/components/Footer";
 import { HeroSection } from "@/components/HeroSection";
+import { IbadahGuideShowcase } from "@/components/IbadahGuideShowcase";
 import { LandscapeMushafCinema } from "@/components/LandscapeMushafCinema";
 import { Navbar } from "@/components/Navbar";
 import { NisaAiShowcase } from "@/components/NisaAiShowcase";
@@ -24,6 +25,7 @@ export default function HomePage() {
         <StickyShowcase />
         <LandscapeMushafCinema />
         <NisaAiShowcase />
+        <IbadahGuideShowcase />
         <ParallaxGallery />
         <TrustSection />
       </main>
