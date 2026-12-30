@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   { label: "Atmosfer", href: "/#atmosfer" },
   { label: "Fitur", href: "/#fitur" },
   { label: "Mushaf", href: "/#mushaf" },
+  { label: "NISA AI", href: "/#nisa" },
   { label: "Galeri", href: "/#galeri" },
 ];
 
