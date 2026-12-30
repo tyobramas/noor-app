@@ -78,8 +78,8 @@ export function ParallaxGallery() {
           </h2>
         </div>
         <p className="max-w-sm text-sm text-[#515C56]">
-          Setiap layar di bawah ini adalah tampilan aktual aplikasi Noor yang
-          dirancang konsisten antara estetika mushaf dan kenyamanan digital.
+          Setiap layar di bawah ini adalah tampilan aktual aplikasi Noor Qalam
+          yang dirancang konsisten antara estetika mushaf dan kenyamanan digital.
         </p>
       </div>
 

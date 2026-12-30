@@ -79,14 +79,14 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
           >
             <img
               src={assetPath("/assets/noor-icon-c.png")}
-              alt="Logo Noor"
+              alt="Logo Noor Qalam"
               className={`rounded-xl object-cover border border-[#DFC07A]/55 shadow-[0_6px_18px_-4px_rgba(197,155,64,0.45)] transition-all duration-300 ${
                 scrolled ? "w-8 h-8" : "w-10 h-10"
               } group-hover:scale-105`}
             />
             <div className="flex flex-col leading-none">
               <span
-                className={`font-serif tracking-[0.22em] font-semibold transition-colors ${
+                className={`font-serif tracking-[0.16em] font-semibold transition-colors ${
                   scrolled
                     ? "text-base text-[#F7F4EC]"
                     : isLightOnTop
@@ -94,7 +94,7 @@ export function Navbar({ darkHero = false }: { darkHero?: boolean }) {
                       : "text-lg text-[#081C15]"
                 }`}
               >
-                NOOR
+                NOOR QALAM
               </span>
               <span
                 className={`text-[10px] tracking-[0.16em] uppercase transition-colors ${

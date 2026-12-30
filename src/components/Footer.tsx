@@ -9,12 +9,12 @@ export function Footer() {
           <Link href="/" className="inline-flex items-center gap-3">
             <img
               src={assetPath("/assets/noor-icon-c.png")}
-              alt="Logo Noor"
+              alt="Logo Noor Qalam"
               className="w-9 h-9 rounded-xl object-cover border border-[#DFC07A]/45 shadow-md"
             />
             <div>
-              <div className="font-serif text-base tracking-[0.22em] font-semibold text-[#F7F4EC]">
-                NOOR
+              <div className="font-serif text-base tracking-[0.18em] font-semibold text-[#F7F4EC]">
+                NOOR QALAM
               </div>
               <div className="font-arabic text-sm text-[#DFC07A]">
                 نُورُ الإِيمَانِ
@@ -28,7 +28,7 @@ export function Footer() {
         </div>
 
         <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-[#F7F4EC]/50">
-          <span>© 2026 Noor Muslim App.</span>
+          <span>© 2026 Noor Qalam.</span>
           <div className="flex flex-wrap items-center gap-5">
             <Link
               href="/privacy"

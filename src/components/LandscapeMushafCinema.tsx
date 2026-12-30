@@ -95,7 +95,7 @@ export function LandscapeMushafCinema() {
               <motion.img
                 style={{ y: innerImageY }}
                 src={assetPath("/assets/ss_quran_landscape.jpg")}
-                alt="Mode Mushaf Landscape Al-Qur'an di aplikasi Noor lengkap dengan Tajwid dan pembatas Juz"
+                alt="Mode Mushaf Landscape Al-Qur'an di aplikasi Noor Qalam lengkap dengan Tajwid dan pembatas Juz"
                 className="h-[112%] w-full object-cover object-center -mt-[4%]"
               />
               <div

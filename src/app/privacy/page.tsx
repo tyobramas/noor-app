@@ -3,9 +3,9 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Kebijakan Privasi (Privacy Policy) — Noor (com.noor.muslim.app)",
+  title: "Kebijakan Privasi (Privacy Policy) — Noor Qalam (com.noor.muslim.app)",
   description:
-    "Kebijakan Privasi resmi aplikasi Noor - Al-Qur'an & Ibadah (com.noor.muslim.app) dalam Bahasa Indonesia dan Bahasa Inggris.",
+    "Kebijakan Privasi resmi aplikasi Noor Qalam - Al-Qur'an & Ibadah (com.noor.muslim.app) dalam Bahasa Indonesia dan Bahasa Inggris.",
 };
 
 export default function PrivacyPage() {
@@ -22,11 +22,11 @@ export default function PrivacyPage() {
             Kebijakan Privasi &amp; Perlindungan Data
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#515C56]">
-            Aplikasi: <strong>Noor — Al-Qur&apos;an &amp; Ibadah</strong> (
+            Aplikasi: <strong>Noor Qalam — Al-Qur&apos;an &amp; Ibadah</strong> (
             <code className="rounded bg-[#081C15]/8 px-1.5 py-0.5 text-xs text-[#081C15]">
               com.noor.muslim.app
             </code>
-            ) &nbsp;•&nbsp; Diperbarui: <strong>16 Desember 2026</strong>
+            ) &nbsp;•&nbsp; Diperbarui: <strong>30 Desember 2026</strong>
           </p>
 
           <div className="mt-7 flex flex-wrap gap-3">
@@ -56,18 +56,18 @@ export default function PrivacyPage() {
 
             <p className="text-base leading-relaxed text-[#2C3530]">
               Pengembang aplikasi{" "}
-              <strong>Noor — Al-Qur&apos;an &amp; Ibadah</strong> (
+              <strong>Noor Qalam — Al-Qur&apos;an &amp; Ibadah</strong> (
               <code className="rounded bg-[#EFEAE0] px-1.5 py-0.5 text-xs">
                 com.noor.muslim.app
               </code>
               ) berkomitmen menjaga dan menghormati privasi setiap pengguna.
               Kebijakan Privasi ini menjelaskan secara transparan bagaimana
-              informasi diproses saat Anda menggunakan aplikasi Noor
+              informasi diproses saat Anda menggunakan aplikasi Noor Qalam
               (&quot;Aplikasi&quot;).
             </p>
 
             <div className="rounded-2xl border border-[#C59B40]/40 bg-[#EFEAE0] p-5 text-sm sm:text-base leading-relaxed text-[#081C15]">
-              <strong>Ringkasan Utama:</strong> Noor tidak mewajibkan
+              <strong>Ringkasan Utama:</strong> Noor Qalam tidak mewajibkan
               pendaftaran akun atau login, tidak menampilkan iklan, dan tidak
               menjual data pengguna kepada pihak ketiga mana pun.
             </div>
@@ -110,6 +110,17 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   <strong>
+                    Izin Kamera &amp; Sensor Gerak (Kiblat AR):
+                  </strong>{" "}
+                  Digunakan secara opsional dan hanya <em>real-time</em> di
+                  layar perangkat saat Anda membuka fitur Kiblat AR untuk
+                  menampilkan panduan arah kiblat serta sajadah di sekitar Anda.
+                  Aplikasi <strong>tidak pernah merekam, menyimpan, atau
+                  mengunggah</strong> foto maupun video dari kamera Anda ke
+                  server mana pun.
+                </li>
+                <li>
+                  <strong>
                     Izin Alarm Presisi, Notifikasi &amp; Layanan Latar Belakang:
                   </strong>{" "}
                   Digunakan khusus untuk membunyikan adzan tepat waktu, Alarm
@@ -145,6 +156,21 @@ export default function PrivacyPage() {
                   Pemrosesan teks khusus ketika Anda menggunakan asisten
                   tanya-jawab Islami NISA AI.
                 </li>
+                <li>
+                  <strong>Google Play Services for AR (Opsional):</strong>{" "}
+                  Digunakan pada perangkat Android yang mendukung untuk
+                  mendeteksi permukaan lantai pada fitur sajadah Kiblat AR.
+                  Pelajari lebih lanjut di{" "}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8E6F2B] underline underline-offset-4 hover:text-[#081C15]"
+                  >
+                    Kebijakan Privasi Google
+                  </a>
+                  .
+                </li>
               </ul>
             </div>
 
@@ -166,7 +192,7 @@ export default function PrivacyPage() {
                 4. Kontrol Pengguna &amp; Penghapusan Data
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-[#2C3530]">
-                Karena Noor tidak menyimpan profil Anda di server pengembang dan
+                Karena Noor Qalam tidak menyimpan profil Anda di server pengembang dan
                 seluruh catatan disimpan secara lokal di perangkat Anda, Anda
                 memiliki kendali penuh untuk:
               </p>
@@ -177,12 +203,12 @@ export default function PrivacyPage() {
                 </li>
                 <li>
                   Menghapus seluruh data secara permanen melalui menu Android{" "}
-                  <em>Pengaturan → Aplikasi → Noor → Hapus Data</em> atau dengan
-                  mencopot pemasangan (<em>uninstall</em>) Aplikasi.
+                  <em>Pengaturan → Aplikasi → Noor Qalam → Hapus Data</em> atau
+                  dengan mencopot pemasangan (<em>uninstall</em>) Aplikasi.
                 </li>
                 <li>
-                  Menonaktifkan izin Lokasi, Notifikasi, atau Alarm kapan saja
-                  melalui Pengaturan Android.
+                  Menonaktifkan izin Kamera, Lokasi, Notifikasi, atau Alarm kapan
+                  saja melalui Pengaturan Android.
                 </li>
               </ul>
             </div>
@@ -192,7 +218,7 @@ export default function PrivacyPage() {
                 5. Privasi Anak-Anak
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-[#2C3530]">
-                Noor dirancang sebagai aplikasi panduan ibadah untuk keluarga
+                Noor Qalam dirancang sebagai aplikasi panduan ibadah untuk keluarga
                 Muslim secara umum dan tidak secara sengaja mengumpulkan
                 informasi pribadi yang dapat mengidentifikasi anak-anak di bawah
                 umur.
@@ -230,13 +256,13 @@ export default function PrivacyPage() {
 
             <p className="text-base leading-relaxed text-[#2C3530]">
               The developer of{" "}
-              <strong>Noor — Al-Qur&apos;an &amp; Ibadah</strong> (
+              <strong>Noor Qalam — Al-Qur&apos;an &amp; Ibadah</strong> (
               <code className="rounded bg-[#EFEAE0] px-1.5 py-0.5 text-xs">
                 com.noor.muslim.app
               </code>
               ) respects your privacy. This Privacy Policy explains how
-              information is handled when you use the Noor mobile application
-              (&quot;App&quot;).
+              information is handled when you use the Noor Qalam mobile
+              application (&quot;App&quot;).
             </p>
 
             <div className="space-y-4">
@@ -256,10 +282,17 @@ export default function PrivacyPage() {
                   <strong>
                     Local On-Device Storage (No Account Required):
                   </strong>{" "}
-                  Noor does not require user registration or login. Bookmarks,
-                  Khatam progress, Ramadan fasting/Qadha/Fidyah records, Adzan
-                  preferences, saved Hadiths, and NISA chat sessions are stored
-                  strictly on your local device.
+                  Noor Qalam does not require user registration or login.
+                  Bookmarks, Khatam progress, Ramadan fasting/Qadha/Fidyah
+                  records, Adzan preferences, saved Hadiths, and NISA chat
+                  sessions are stored strictly on your local device.
+                </li>
+                <li>
+                  <strong>Optional Camera &amp; Motion Sensors (Qibla AR):</strong>{" "}
+                  Used strictly in real time on-screen when you open the Qibla
+                  AR mode to show directional guidance and a prayer-mat overlay.
+                  The App <strong>never records, stores, or uploads</strong>{" "}
+                  camera photos or videos to any server.
                 </li>
                 <li>
                   <strong>Optional NISA AI Assistant:</strong> When you
@@ -303,6 +336,20 @@ export default function PrivacyPage() {
                   OpenRouter (Google Gemini / OpenAI) strictly for
                   user-initiated NISA AI queries.
                 </li>
+                <li>
+                  Google Play Services for AR (optional, on supported Android
+                  devices) for horizontal surface detection in Qibla AR mode.
+                  See{" "}
+                  <a
+                    href="https://policies.google.com/privacy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#8E6F2B] underline underline-offset-4 hover:text-[#081C15]"
+                  >
+                    Google&apos;s Privacy Policy
+                  </a>
+                  .
+                </li>
               </ul>
             </div>
 
@@ -311,7 +358,7 @@ export default function PrivacyPage() {
                 3. No Ads, No Tracking &amp; No Data Selling
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-[#2C3530]">
-                Noor contains no third-party advertising SDKs and never sells,
+                Noor Qalam contains no third-party advertising SDKs and never sells,
                 rents, or trades user data.
               </p>
             </div>
@@ -324,7 +371,8 @@ export default function PrivacyPage() {
                 Because personal app preferences and ibadah logs reside locally
                 on your device, you can delete all data anytime using in-app
                 reset options, clearing Android app storage, or uninstalling the
-                App.
+                App. You may revoke Camera, Location, Notification, or Alarm
+                permissions at any time in Android Settings.
               </p>
             </div>
 
@@ -333,7 +381,7 @@ export default function PrivacyPage() {
                 5. Children&apos;s Privacy
               </h3>
               <p className="text-sm sm:text-base leading-relaxed text-[#2C3530]">
-                Noor is a general Muslim worship companion and does not
+                Noor Qalam is a general Muslim worship companion and does not
                 knowingly collect personally identifiable information from
                 children.
               </p>

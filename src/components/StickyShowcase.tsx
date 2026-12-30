@@ -24,50 +24,50 @@ interface Chapter {
 const CHAPTERS: Chapter[] = [
   {
     number: "01",
-    tag: "Jadwal Sholat, Widget & Ramadhan",
-    title: "Dashboard 6 Fase Waktu & Ramadhan Hub",
+    tag: "Jadwal Sholat, Widget & Mode Kiswah",
+    title: "Dashboard 6 Fase, Mode Gelap Kiswah & Ramadhan Hub",
     description:
-      "Jadwal sholat resmi Metode Kemenag RI dengan alarm adzan tepat waktu, Ramadhan Hub langsung di Beranda, tampilan nyaman di ponsel maupun tablet, serta pembaruan aplikasi yang praktis.",
+      "Jadwal sholat resmi Metode Kemenag RI dengan alarm adzan tepat waktu, Mode Gelap Kiswah yang tenang di mata, Ramadhan Hub langsung di Beranda, tampilan nyaman di ponsel maupun tablet, serta pembaruan aplikasi yang praktis.",
     highlights: [
-      "Nyaman di ponsel maupun tablet, dilengkapi Widget layar utama 4×2 & 2×2",
+      "Mode Gelap Kiswah & Widget layar utama realistis 4×2 (5 waktu) & 2×2 (Hijriah + fase bulan asli)",
       "Kartu Ramadhan Hub (Khatam, Sahur, Qadha & Fidyah) langsung di Beranda",
-      "Pembaruan praktis: unduh di latar belakang sambil tetap memakai Noor atau lewat Google Play",
+      "Pembaruan praktis: unduh di latar belakang sambil tetap memakai Noor Qalam atau lewat Google Play",
     ],
     image: "/assets/ss_home.jpg",
-    alt: "Dashboard utama aplikasi Noor dengan jadwal sholat 6 fase, Ramadhan Hub, dan menu utama terbaru",
+    alt: "Dashboard utama aplikasi Noor Qalam dengan jadwal sholat 6 fase, Ramadhan Hub, dan menu utama terbaru",
   },
   {
     number: "02",
-    tag: "Mushaf LPMQ Kemenag RI",
-    title: "6.236 Ayat Offline & Penanda Khatam Otomatis",
+    tag: "Mushaf LPMQ & Asbabun Nuzul",
+    title: "6.236 Ayat Offline, Asbabun Nuzul & Penanda Khatam",
     description:
-      "Mushaf Al-Qur'an standar resmi LPMQ Kemenag RI tersimpan utuh dan terkompresi di perangkat. Tersedia Mode Per Ayat dan Mode Mushaf dengan sorotan ayat emas, pewarnaan Tajwid, serta sinkronisasi target khatam harian.",
+      "Mushaf Al-Qur'an standar resmi LPMQ Kemenag RI tersimpan utuh di perangkat. Dilengkapi catatan Asbabun Nuzul pilihan, Mode Per Ayat dan Mode Mushaf dengan sorotan ayat emas, pewarnaan Tajwid, serta target khatam harian.",
     highlights: [
-      "114 Surah, 6.236 ayat tervalidasi 100% offline",
+      "114 Surah, 6.236 ayat tervalidasi offline dengan rujukan Asbabun Nuzul pilihan",
       "Mode Mushaf dengan pembatas Juz & nomor ayat tegas",
       "Penanda terakhir baca & target khatam harian fleksibel",
     ],
     image: "/assets/ss_quran_mushaf.jpg",
-    alt: "Tampilan Mode Mushaf Al-Qur'an di aplikasi Noor",
+    alt: "Tampilan Mode Mushaf Al-Qur'an di aplikasi Noor Qalam",
   },
   {
     number: "03",
-    tag: "Peta Satelit & Arah Ka'bah",
-    title: "Kiblat Peta Satelit & Rute Menuju Ka'bah",
+    tag: "Satelit, Rute Ka'bah & Mode AR",
+    title: "Kiblat 3 Mode: Satelit, Rute Ka'bah & AR Kamera",
     description:
-      "Temukan arah Kiblat lebih jelas lewat tampilan satelit asli lengkap dengan nama jalan di sekitar Anda, atau lihat garis arah langsung dari lokasi Anda menuju Ka'bah di Makkah beserta kompas mini yang selalu aktif.",
+      "Temukan arah Kiblat paling nyaman sesuai kondisi Anda: tampilan satelit asli dengan nama jalan sekitar, garis arah menuju Ka'bah lengkap dengan kompas mini aktif, atau Mode AR dengan sajadah 3D yang ikut menunjuk arah kiblat dan mengunci di lantai.",
     highlights: [
-      "Tampilan satelit asli yang jernih dengan nama jalan sekitar & sinar penunjuk Kiblat",
-      "Mode Rute Ka'bah menampilkan jalur langsung ke Makkah lengkap dengan kompas mini",
-      "Tetap berfungsi saat tanpa internet (mode radar) lengkap dengan kalibrasi matahari",
+      "Mode AR kamera menampilkan sajadah 3D yang berputar mengikuti arah kiblat & berpendar lembut saat sejajar",
+      "Tampilan satelit asli & Rute Ka'bah lengkap dengan kompas mini yang selalu aktif",
+      "Tetap berfungsi tanpa internet (mode radar) lengkap dengan kalibrasi matahari",
     ],
     image: "/assets/ss_qibla.jpg",
-    alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor",
+    alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor Qalam",
     tabs: [
       {
         label: "Satelit",
         image: "/assets/ss_qibla.jpg",
-        alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor",
+        alt: "Halaman Arah Kiblat mode Peta Satelit dengan kompas emas presisi di aplikasi Noor Qalam",
       },
       {
         label: "Rute Ka'bah",
@@ -79,16 +79,16 @@ const CHAPTERS: Chapter[] = [
   {
     number: "04",
     tag: "Sholat Sunnah, Doa & 9 Kitab Hadits",
-    title: "Sholat Sunnah, Doa Ba'da Sholat & 9 Kitab Hadits",
+    title: "Sholat Sunnah, 316 Doa & 9 Kitab Hadits",
     description:
-      "Satu ruang ibadah lengkap berisi 12 panduan Sholat Sunnah terverifikasi, wirid & Doa Setelah Sholat ala jamaah masjid yang bisa diperluas, Kutubut Tis'ah (Bukhari hingga Ad-Darimi), Maulid, Yasin-Tahlil, hingga NISA AI.",
+      "Satu ruang ibadah lengkap berisi 12 panduan Sholat Sunnah, Panduan Sholat Bergambar, 316 doa dalam 10 kategori rapi termasuk Doa Ba'da Sholat ala jamaah masjid, Yasin & Tahlil, Kutubut Tis'ah, hingga NISA AI.",
     highlights: [
-      "12 Panduan Sholat Sunnah lengkap (niat, tata cara, dalil & dzikir interaktif)",
-      "Wirid Ba'da Sholat & Doa Lengkap ala jamaah masjid yang bisa diperluas",
-      "9 Kitab Hadits Mu'tabar, Maulid, Yasin-Tahlil & NISA AI khusus topik Islami",
+      "12 Panduan Sholat Sunnah & Panduan Sholat Bergambar yang mudah diikuti",
+      "316 Doa & Dzikir dalam 10 kategori rapi serta Doa Ba'da Sholat lengkap yang bisa diperluas",
+      "9 Kitab Hadits Mu'tabar, Yasin & Tahlil, serta NISA AI khusus topik Islami",
     ],
     image: "/assets/ss_sholat_sunnah.jpg",
-    alt: "Daftar 12 panduan Sholat Sunnah lengkap di aplikasi Noor",
+    alt: "Daftar 12 panduan Sholat Sunnah lengkap di aplikasi Noor Qalam",
   },
 ];
 

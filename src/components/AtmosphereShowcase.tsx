@@ -117,9 +117,10 @@ export function AtmosphereShowcase() {
           </h2>
         </div>
         <p className="max-w-md text-sm sm:text-base text-[#515C56] leading-relaxed">
-          Baik di dalam aplikasi maupun pada Widget Layar Utama Android (4×2
-          Timeline &amp; 2×2 Solar Arc), Noor menyesuaikan warna secara
-          otomatis mengikuti 6 fase waktu nyata.
+          Baik di dalam aplikasi (termasuk <strong>Mode Gelap Kiswah</strong>{" "}
+          yang teduh di mata) maupun pada Widget Layar Utama Android (4×2 Jadwal
+          5 Waktu &amp; 2×2 Hijriah dengan fase bulan realistis), Noor Qalam
+          menyesuaikan suasana secara otomatis mengikuti 6 fase waktu nyata.
         </p>
       </div>
 

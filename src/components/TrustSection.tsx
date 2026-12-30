@@ -8,8 +8,8 @@ import { assetPath } from "@/lib/asset";
 const PILLARS = [
   {
     code: "01",
-    title: "Teks Resmi LPMQ Kemenag RI",
-    body: "114 surah (6.236 ayat) diaudit untuk keutuhan harakat dan terjemahan, dibundel terkompresi agar siap dibaca tanpa kuota.",
+    title: "Teks Resmi LPMQ & Asbabun Nuzul",
+    body: "114 surah (6.236 ayat) dan rujukan Asbabun Nuzul pilihan yang diperiksa kualitas isinya oleh penyunting konten agar siap dibaca tanpa kuota.",
   },
   {
     code: "02",
@@ -115,7 +115,7 @@ export function TrustSection() {
             <motion.img
               style={{ y: logoY }}
               src={assetPath("/assets/noor-icon-c.png")}
-              alt="Lambang resmi Noor"
+              alt="Lambang resmi Noor Qalam"
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-[26px] object-cover border-2 border-[#DFC07A]/65 shadow-[0_24px_55px_-12px_rgba(197,155,64,0.55)]"
             />
             <div
@@ -132,10 +132,10 @@ export function TrustSection() {
             <span className="italic text-[#DFC07A]">Langkah Ibadah</span> Anda.
           </h2>
           <p className="mt-3.5 max-w-2xl text-sm sm:text-base text-[#F7F4EC]/78 leading-relaxed">
-            Mushaf Al-Qur&apos;an LPMQ Kemenag RI, dashboard 6 fase langit,
-            Kiblat Satelit &amp; Rute Ka&apos;bah, 12 panduan Sholat Sunnah, 9
-            kitab hadits, dan Ramadhan Hub — dirancang untuk ketenangan dan
-            presisi.
+            Mushaf Al-Qur&apos;an LPMQ Kemenag RI &amp; Asbabun Nuzul, Mode
+            Gelap Kiswah, Kiblat Satelit, Rute Ka&apos;bah &amp; Mode AR, 12
+            panduan Sholat Sunnah, 316 doa terstruktur, 9 kitab hadits, dan
+            Ramadhan Hub — dirancang untuk ketenangan dan presisi.
           </p>
 
           <div className="mt-8 flex flex-wrap justify-center gap-3.5">

@@ -135,13 +135,14 @@ export function HeroSection() {
                 }}
                 className="mt-5 max-w-xl text-base sm:text-lg leading-relaxed text-[#F7F4EC]/80"
               >
-                Mushaf Al-Qur&apos;an resmi LPMQ Kemenag RI (6.236 ayat) 100%
-                offline, dashboard 6 fase langit &amp; Ramadhan Hub,{" "}
+                Mushaf Al-Qur&apos;an resmi LPMQ Kemenag RI (6.236 ayat) offline
+                lengkap dengan Asbabun Nuzul, Mode Gelap Kiswah,{" "}
                 <strong className="font-semibold text-[#DFC07A]">
-                  Kiblat Satelit &amp; Rute Ka&apos;bah
+                  Kiblat Satelit, Rute Ka&apos;bah &amp; Mode AR
                 </strong>
-                , 12 panduan Sholat Sunnah, 9 kitab hadits Kutubut Tis&apos;ah,
-                serta asisten edukatif NISA AI — tanpa akun, tanpa iklan.
+                , 12 panduan Sholat Sunnah, 316 doa terstruktur, 9 kitab hadits
+                Kutubut Tis&apos;ah, serta asisten edukatif NISA AI — tanpa
+                akun, tanpa iklan.
               </motion.p>
 
               <motion.div
@@ -240,7 +241,7 @@ export function HeroSection() {
                   <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
                     <img
                       src={assetPath("/assets/ss_quran_mushaf.jpg")}
-                      alt="Mode Mushaf Al-Qur'an LPMQ di aplikasi Noor"
+                      alt="Mode Mushaf Al-Qur'an LPMQ di aplikasi Noor Qalam"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
@@ -257,7 +258,7 @@ export function HeroSection() {
                   <div className="overflow-hidden rounded-[28px] bg-[#081C15] w-[228px] aspect-[9/19.5]">
                     <img
                       src={assetPath("/assets/ss_qibla.jpg")}
-                      alt="Halaman Arah Kiblat peta satelit dengan kompas emas presisi di aplikasi Noor"
+                      alt="Halaman Arah Kiblat peta satelit dengan kompas emas presisi di aplikasi Noor Qalam"
                       className="h-full w-full object-cover object-top"
                     />
                   </div>
@@ -278,7 +279,7 @@ export function HeroSection() {
                   <div className="relative overflow-hidden rounded-[32px] bg-[#081C15] aspect-[9/19.5]">
                     <img
                       src={assetPath("/assets/ss_home.jpg")}
-                      alt="Beranda aplikasi Noor menampilkan jadwal sholat 6 fase dan menu utama"
+                      alt="Beranda aplikasi Noor Qalam menampilkan jadwal sholat 6 fase dan menu utama"
                       className="h-full w-full object-cover object-top"
                     />
                     {/* Top glass sheen highlight */}

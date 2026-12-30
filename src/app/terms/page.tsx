@@ -3,9 +3,9 @@ import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 
 export const metadata: Metadata = {
-  title: "Sumber Data & Disclaimer — Noor (com.noor.muslim.app)",
+  title: "Sumber Data & Disclaimer — Noor Qalam (com.noor.muslim.app)",
   description:
-    "Transparansi sumber rujukan mushaf Al-Qur'an, hadits, jadwal sholat, serta batasan asisten AI dan kalkulator syariah pada aplikasi Noor.",
+    "Transparansi sumber rujukan mushaf Al-Qur'an, Asbabun Nuzul, hadits, doa, jadwal sholat, serta batasan Kiblat AR, asisten AI, dan kalkulator syariah pada aplikasi Noor Qalam.",
 };
 
 export default function TermsPage() {
@@ -23,7 +23,7 @@ export default function TermsPage() {
           </h1>
           <p className="mt-4 text-sm sm:text-base text-[#515C56]">
             Kejelasan sumber teks keagamaan dan batas tanggung jawab fitur
-            digital di aplikasi <strong>Noor</strong> (
+            digital di aplikasi <strong>Noor Qalam</strong> (
             <code className="rounded bg-[#081C15]/8 px-1.5 py-0.5 text-xs text-[#081C15]">
               com.noor.muslim.app
             </code>
@@ -50,6 +50,21 @@ export default function TermsPage() {
                 <strong>Pewarnaan Tajwid:</strong> Menggunakan skrip Uthmani dan
                 anotasi hukum bacaan dari Quran.com API v4 saat surah tersedia
                 pada cache Uthmani.
+              </li>
+              <li>
+                <strong>Asbabun Nuzul &amp; Penyuntingan Konten:</strong>{" "}
+                Catatan sebab turunnya ayat pilihan dirujuk dari sumber
+                terverifikasi seperti buku Asbabun Nuzul terbitan LPMQ Kemenag
+                RI dan kitab tafsir mu&apos;tabar. Pemeriksaan kualitas dan
+                ketepatan isi turut disunting oleh{" "}
+                <strong>Lusa Indah Prahartiwi, M.Kom</strong> (Penyunting
+                Konten).
+              </li>
+              <li>
+                <strong>316 Doa, Dzikir &amp; Panduan Sholat Bergambar:</strong>{" "}
+                Kumpulan doa harian dan wirid ba&apos;da sholat yang tertata
+                dalam 10 kategori beserta panduan sholat berilustrasi untuk
+                memudahkan pembelajaran ibadah sehari-hari.
               </li>
               <li>
                 <strong>9 Kitab Hadits Mu&apos;tabar (Kutubut Tis&apos;ah):</strong>{" "}
@@ -87,11 +102,14 @@ export default function TermsPage() {
                 faraidh, KUA, atau Pengadilan Agama setempat.
               </li>
               <li>
-                <strong>Kompas Kiblat &amp; Jadwal Adzan Perangkat:</strong>{" "}
-                Akurasi kompas magnetik bergantung pada kalibrasi sensor
-                magnetometer dan bebas gangguan medan magnet di sekitar
-                perangkat. Ketepatan waktu alarm mengikuti jam sistem perangkat
-                Android serta izin manajemen baterai perangkat masing-masing;
+                <strong>Kompas Kiblat, Kiblat AR &amp; Jadwal Adzan Perangkat:</strong>{" "}
+                Akurasi kompas magnetik dan tampilan Kiblat AR (termasuk
+                panduan sajadah di kamera) bergantung pada kalibrasi sensor
+                gerak dan magnet perangkat, pencahayaan ruangan, kondisi
+                permukaan lantai, serta bebas gangguan logam di sekitar Anda.
+                Selalu perhatikan keselamatan lingkungan sekitar saat
+                menggunakan kamera. Ketepatan waktu alarm mengikuti jam sistem
+                perangkat Android serta izin manajemen baterai masing-masing;
                 tetap utamakan seruan adzan masjid setempat.
               </li>
             </ul>
@@ -104,14 +122,14 @@ export default function TermsPage() {
             <p className="text-sm sm:text-base leading-relaxed text-[#2C3530]">
               Kami sangat menghargai peran umat dan para guru mengaji dalam
               menjaga kemurnian teks Al-Qur&apos;an, hadits, doa, maupun bacaan
-              kitab di aplikasi Noor. Jika Anda menemukan kesalahan penulisan
+              kitab di aplikasi Noor Qalam. Jika Anda menemukan kesalahan penulisan
               huruf, harakat, terjemahan, atau ketidaksesuaian konten, mohon
               kirimkan laporan beserta tangkapan layar ke:
             </p>
             <p className="text-sm sm:text-base">
               <strong>Email Koreksi Konten:</strong>{" "}
               <a
-                href="mailto:bramastyokusumo@gmail.com?subject=Laporan%20Koreksi%20Konten%20Noor"
+                href="mailto:bramastyokusumo@gmail.com?subject=Laporan%20Koreksi%20Konten%20Noor%20Qalam"
                 className="text-[#8E6F2B] underline underline-offset-4 hover:text-[#081C15]"
               >
                 bramastyokusumo@gmail.com
